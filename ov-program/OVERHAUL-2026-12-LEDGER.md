@@ -1,0 +1,31 @@
+# Overhaul ledger (owner brief 2026-12-24)
+
+Execution and resumption record for the owner's "full system debug overhaul and release qualification" brief.
+Each entry: what was done, the commits, the evidence. A new session resumes from the last entry and does not
+repeat work recorded here. The findings register stays `ecosystem/findings-dispositions.json`, and the readiness
+matrix stays `ecosystem/status-matrix.*`; this file only sequences the work.
+
+Rules in force on top of earlier owner decisions: no owner bypass (protected repos get a pushed branch, not a push
+to main), no force-push, no release publication, no live payments, no external paid calls.
+
+## Phase 0: baseline (2026-12-24)
+
+- 27 local clones plus `ov-webpages/{bluxai.app,theresolver}`. All on `main`, clean and level with GitHub. No
+  pushes since 2026-11-09 (OV-64), so OV-46 to OV-64 evidence is reused where its inputs are unchanged.
+- The organisation has 32 repositories: `blhermes-agent` archived; `er`, `ivrp` and `operationrestore` are institutional
+  (`er` stays EXCLUDED_BY_OWNER_POLICY).
+- OV-65 (devices) was left mid-stage: the owner chose manual installs. The five fresh-clone debug APKs are in
+  `Download/OV-65` on the phone; no results have been reported yet. That stage stays open.
+- The 2026-12-24 audit document named in the brief is not in this workspace. Its findings are taken from the
+  brief and verified against current source before any change.
+
+## Increments
+
+| # | Item | Result | Commits | Evidence |
+|---|---|---|---|---|
+| 1 | Roughin billing webhooks (audit items 1-4) | F142-F145 reproduced (6 tests fail on `61c4b47`), fixed | roughin `623fa46` | suite 108 passed, ruff clean; PostgreSQL row locking unverified (BLOCKED_LOCAL_ENVIRONMENT) |
+| 2 | Roughin frontend advisories (Dependabot: 1 critical, 3 high open) | compatible fixes applied; 4 moderate build-time remain (F146) | roughin `c364196` | Vitest 10 passed, build passes, licence texts unchanged |
+| 3 | BLUX10K `verify` false success (audit item; F124 from OV-54) | fixed: strict verify, diagnostics stay informational | blux10k `8aee9c0` | 3 tests fail on `e2e9f58`; unittest 13 passed |
+| 4 | AX and VoidForge socket and permission failures (audit item) | F148: structured causes in the VoidForge client, BLUX adapter and `ax doctor` | blux `c1e0fef`, axiom `57d5e63`, voidforge `d20b5fb` (branch `overhaul/2026-12`) | 9 + 1 + 12 cases fail on the old commits; voidforge `main` not updated (protected, no bypass) |
+| 5 | Integration pins behind DAT and BluxGPT (audit item) | pins bumped; the rerun found F147 (Termux package bundled BluxGPT `4609cd9`) and a Termux fixture that left the pool | blux `c1e0fef`, `74b2bda`, `ceb6c10`; docs this commit | fresh-clone BLUX on: 672 passed, 19 skipped, 0 failed; BLUX off: DAT 96/2, BluxGPT 62/1 (SDK only), `ax` 15 + 14; contracts: INFO only, lock rewritten |
+| 6 | Hosted CI (audit item) | infrastructure, not code: every private repo `startup_failure` (no jobs created), every public repo `failure` with "account is locked due to a billing issue" (blux run 51667626983, 2026-12-24) | none | D-01 unchanged; nothing to fix in workflow files |

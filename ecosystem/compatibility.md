@@ -5,13 +5,13 @@ Accepted baseline for contract verification. Contract 1.0 (SDK supports 1.0), Mo
 
 | Repository | Commit | Declared capabilities |
 |---|---|---|
-| `axiom` | `1272d75a0de2` | — |
-| `blux` | `b56d06c5f13c` | 1 |
+| `axiom` | `57d5e63693ad` | — |
+| `blux` | `ceb6c10c2da1` | 1 |
 | `blux-ca` | `689ec703416c` | 7 |
 | `blux-coga` | `c94dc9c1d932` | 7 |
 | `blux-system` | `93924495d00a` | — |
-| `blux10k` | `e2e9f5840d20` | — |
-| `dat` | `24a7290ec628` | 7 |
+| `blux10k` | `8aee9c07b26f` | — |
+| `dat` | `eff11ee0f2e3` | 7 |
 | `god` | `613b8002ee87` | 6 |
 | `jadis.toolbox` | `e3f25a51b456` | 4 |
 | `lrc` | `3765215b09f6` | 5 |

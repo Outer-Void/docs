@@ -508,6 +508,25 @@ for _row in COMPONENTS:
         _row["last_verified"] = "2026-11-09"
         _row["known_blockers"] = _row["known_blockers"] + OV64_BLOCKERS.get(_row["repo"], [])
 
+# Overhaul 2026-12 (owner brief 2026-12-24; ov-program/OVERHAUL-2026-12-LEDGER.md). Fixes verified by tests that fail
+# on the previous commits. voidforge's fix is on branch overhaul/2026-12 (protected main, no bypass), so its row keeps
+# the main commit.
+OVH = {
+    "roughin": ("c364196", "overhaul 2026-12: webhook reconciliation for delayed, out-of-order and concurrent Stripe deliveries (F142-F145, migration 0005); frontend advisories 13 -> 4 moderate build-time (F146); backend 108 passed, Vitest 10"),
+    "blux10k": ("8aee9c0", "overhaul 2026-12: `verify` is strict about managed dotfiles (F124 resolved); report/doctor stay diagnostics; 13 passed"),
+    "blux": ("ceb6c10", "overhaul 2026-12: VoidForge adapter failures structured (F148); Termux package bundles the pinned BluxGPT (F147); pins dat eff11ee, blux-gpt 11b83a4; fresh-clone matrix 672 passed, 19 skipped, 0 failed"),
+    "axiom": ("57d5e63", "overhaul 2026-12: `ax doctor` reports a blux10k that cannot start instead of a traceback (F148); 15 + 14 passed"),
+}
+OVH_BLOCKERS = {"voidforge": ["F148 client fix on branch overhaul/2026-12 (d20b5fb), not merged: main is protected and bypass pushes are not allowed"]}
+for _row in COMPONENTS:
+    if _row["repo"] in OVH:
+        _row["commit_sha"], _note = OVH[_row["repo"]]
+        _row["evidence"] += f". {_note}"
+        _row["last_verified"] = "2026-12-24"
+    if _row["repo"] == "blux10k":
+        _row["known_blockers"] = [b for b in _row["known_blockers"] if "F124" not in b]
+    _row["known_blockers"] = _row["known_blockers"] + OVH_BLOCKERS.get(_row["repo"], [])
+
 def render_md(rows):
     lines = ["# Component status matrix", "",
              "Generated from `tools/build_status_matrix.py`; do not edit by hand. Statuses are defined in",

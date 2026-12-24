@@ -1,17 +1,17 @@
 {
  "format": "outer-void-integration-matrix v1",
- "stage": "OV-62 (rerun at the pins bumped in OV-62)",
- "run_date": "2026-11-09",
- "pin_set": "b56d06c",
- "summary": "Every BLUX boundary passes from fresh clones with each BLUX_REQUIRE_* set, and every engine and `ax` work without the BLUX runtime.",
+ "stage": "overhaul 2026-12 (dat and blux-gpt pins bumped; Termux package pin reconciled)",
+ "run_date": "2026-12-24",
+ "pin_set": "ceb6c10",
+ "summary": "Every BLUX boundary passes from fresh clones with each BLUX_REQUIRE_* set, and every engine and `ax` work without the BLUX runtime. DAT, BluxGPT and `ax` were rerun at their new commits; the other BLUX-off rows reuse their OV-62 runs because their commits did not move.",
  "pins": {
-  "axiom": "1272d75a0de2c3f9867ee24eb26d122e8d751e1d",
-  "blux": "b56d06c5f13c477c1bfa802f6d5b60b26a8ef725",
+  "axiom": "57d5e63693ad20294ab60b91b184c12062b4f4af",
+  "blux": "ceb6c10c2da1b3416efee7926ea040878b2a5177",
   "blux-ca": "689ec703416c8762f475b0d4e9bdc4c3b03ffed4",
   "blux-coga": "c94dc9c1d93207266ecff9ff8d296e191ee16ab3",
-  "blux-gpt": "017519661105d1d8697ccc1894f853429646e5f7",
+  "blux-gpt": "11b83a463218161b09a0a534072f39064f816571",
   "blux-system": "93924495d00a913e35bf74df64b38b16c06fc67d",
-  "dat": "24a7290ec628f2126c1a8b422dac15862a0c8682",
+  "dat": "eff11ee0f2e399f1fdb022805250a445bad77e1a",
   "god": "613b8002ee87359bfbc4720dfea1bec2019cb01b",
   "jadis.toolbox": "e3f25a51b4560fb309691574c85cacab4f35b4eb",
   "lrc": "3765215b09f60ee4c328fd373811f2dfa72d4570",
@@ -63,16 +63,16 @@
   {
    "boundary": "BLUX ↔ BluxGPT (Model API) and the direct `blux` CLI",
    "tests": "`tests/integration/test_model_api.py`, `tests/integration/test_cli_direct.py`",
-   "count": "18 passed",
+   "count": "18 passed, 2 skipped (real providers, D-02)",
    "result": "PASS",
    "note": "2 skipped: real-provider path (D-02)"
   },
   {
    "boundary": "Whole blux suite in the same environment",
    "tests": "`pytest` (all)",
-   "count": "662 passed, 19 skipped",
+   "count": "672 passed, 19 skipped",
    "result": "PASS",
-   "note": "skips: real-provider paths (D-02); archived BLHermes fork checks and the VoidForge adapter test, which need sibling checkouts (both ran in the dev-environment run)"
+   "note": "0 failed. Skips: 15 blhermes-agent (archived, not checked out), 1 VoidForge sibling checkout, 1 extension fork, 2 real-provider (D-02). The Termux package tests ran with BLUX_BLUXGPT_SRC at the pin (F147)"
   },
   {
    "boundary": "BLUX ↔ VoidForge adapter",
@@ -84,9 +84,9 @@
   {
    "boundary": "`ax` ↔ VoidForge client",
    "tests": "axiom `tests/test_ax_router.py` Devices",
-   "count": "3 passed",
+   "count": "15 + 14 passed",
    "result": "PASS",
-   "note": "against a VoidForge 671349e checkout; no device"
+   "note": "axiom 57d5e63 with the VoidForge client from voidforge overhaul/2026-12 (d20b5fb, F148; not yet on main)"
   }
  ],
  "blux_off": [
@@ -154,9 +154,9 @@
   {
    "component": "DAT",
    "how": "own test suite, fresh clone, venv without the BLUX runtime",
-   "count": "89 passed, 2 skipped",
+   "count": "96 passed, 2 skipped",
    "result": "PASS",
-   "note": "skips: could not import 'blux_sdk.dot_blux': No module named 'blux_sdk'",
+   "note": "rerun at eff11ee (fresh GitHub clone)",
    "packages": [
     "ast_serialize",
     "attrs",
@@ -270,9 +270,9 @@
   {
    "component": "BluxGPT",
    "how": "own test suite, fresh clone, venv without the BLUX runtime",
-   "count": "41 passed, 2 skipped",
+   "count": "62 passed, 1 skipped",
    "result": "PASS",
-   "note": "skips: could not import 'blux_sdk.model_api': No module named 'blux_sdk'; real providers: set BLUXGPT_REAL_PROVIDERS=1 (uses credit)",
+   "note": "rerun at 11b83a4 with blux-sdk only (conformance tests need the SDK); the skip is the paid real-provider test (D-02)",
    "packages": [
     "ast_serialize",
     "bluxgpt",
@@ -316,9 +316,9 @@
   {
    "component": "`ax` (axiom)",
    "how": "real routes with every engine installed and BLUX absent; `run_tests.sh`; `test_ax_router`",
-   "count": "12 routes; 14 + 14 passed",
+   "count": "12 routes; 15 + 14 passed",
    "result": "PASS",
-   "note": "engine routes work; `ax ask` and `ax agent` exit 69 naming BLUX; `ax audit` completes; `ax capabilities` lists DAT and LRC through GOD",
+   "note": "rerun at 57d5e63, system Python without BLUX",
    "packages": [
     "attrs",
     "blux-ca",

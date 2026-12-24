@@ -1,7 +1,7 @@
 {
  "format": "outer-void-findings-dispositions v1",
  "note": "Hand-authored current dispositions of the frozen findings (reassessment/open-findings.json, 2026-10-27) plus findings discovered after the freeze. tools/build_findings_current.py joins them into findings-current.json. Frozen rows are never edited; this file records what is true now, with evidence.",
- "as_of": "2026-11-09",
+ "as_of": "2026-12-24",
  "dispositions": {
   "F1": {
    "status": "PARTIAL",
@@ -1474,14 +1474,15 @@
    "found": "2026-11-07 (OV-54 delta review)",
    "source": "OV-54 delta review",
    "issue": "`blux10k verify` lists every managed dotfile as missing in an empty HOME but still exits 0: only the tool checks decide its exit code, although the README describes it as verifying managed dotfiles and tools.",
-   "status": "OPEN",
+   "status": "RESOLVED_VERIFIED",
    "owner": "repo:blux10k",
    "priority": "P2",
    "stage": "OV-54",
    "evidence": [
-    "Observed at e2e9f58 with an empty scratch HOME (2026-11-07)"
+    "Observed at e2e9f58 with an empty scratch HOME (2026-11-07)",
+    "blux10k 8aee9c0 (2026-12-24): verify is strict (every managed dotfile linked, PASS/FAIL per entry, broken links and foreign links reported); report/doctor keep dotfiles informational; 3 tests fail on e2e9f58; unittest 13 passed"
    ],
-   "next_action": "Decide whether missing or unlinked dotfiles should fail `verify` (or document that it does not)"
+   "next_action": "None"
   },
   {
    "id": "F125",
@@ -1761,6 +1762,120 @@
     "blux-gpt 11b83a4 (OV-64, 2026-11-09): scripts/setup_config.sh creates the file 0600 in a 0700 directory and warns (never changes) when an existing file is readable by others; tests/test_install_config.py (3) fails on bc2aba4. The owner's existing file was not changed: running the step prints the chmod 600 command"
    ],
    "next_action": "Owner runs chmod 600 ~/.config/bluxgpt/.env"
+  },
+  {
+   "id": "F142",
+   "repo": "roughin",
+   "severity": "High",
+   "found": "2026-12-24 (overhaul)",
+   "source": "2026-12-24 independent system audit (owner brief), verified against current source",
+   "issue": "A delayed customer.subscription.* event for an older subscription replaced the newer current subscription, and a late update could revive a deleted one: the handler only refused non-paid events for other subscriptions and had no event ordering.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "roughin 623fa46 (2026-12-24): users.stripe_subscription_created and users.stripe_event_at (migration 0005); an older subscription or an event created before the newest applied one is ignored; test_f142_* (2) fail on 61c4b47; suite 108 passed (SQLite)"
+   ],
+   "next_action": "Run the webhook and migration tests on PostgreSQL when an environment exists (row locking unverified)"
+  },
+  {
+   "id": "F143",
+   "repo": "roughin",
+   "severity": "High",
+   "found": "2026-12-24 (overhaul)",
+   "source": "2026-12-24 independent system audit (owner brief), verified against current source",
+   "issue": "invoice.payment_failed for an old subscription (matched by customer id) marked the current subscription past_due; a stale failure could also override a later recovery.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "roughin 623fa46 (2026-12-24): only the current subscription's invoices count, stale events are ignored; test_f143_* (2) fail on 61c4b47"
+   ],
+   "next_action": "None (Stripe test-mode run pending D-05)"
+  },
+  {
+   "id": "F144",
+   "repo": "roughin",
+   "severity": "Medium",
+   "found": "2026-12-24 (overhaul)",
+   "source": "2026-12-24 independent system audit (owner brief), verified against current source",
+   "issue": "A delayed checkout.session.completed overwrote the account's current subscription reference with the subscription of an earlier checkout.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "roughin 623fa46 (2026-12-24): a completion for a subscription other than the current one is audited only; test_f144_a_delayed_checkout_completion_does_not_replace_the_current_subscription fails on 61c4b47; the post-cancellation relink control passes"
+   ],
+   "next_action": "None"
+  },
+  {
+   "id": "F145",
+   "repo": "roughin",
+   "severity": "High",
+   "found": "2026-12-24 (overhaul)",
+   "source": "2026-12-24 independent system audit (owner brief), verified against current source",
+   "issue": "Any IntegrityError while applying a webhook was acknowledged as a duplicate delivery (200), so an event that failed on an unrelated constraint was lost and never retried.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "roughin 623fa46 (2026-12-24): after the rollback the event row is looked up; only a concurrent duplicate of the same event id is a duplicate, anything else is a 500; test_f145_an_unrelated_integrity_error_is_a_failure_not_a_duplicate fails on 61c4b47; the concurrent-duplicate control passes"
+   ],
+   "next_action": "None"
+  },
+  {
+   "id": "F146",
+   "repo": "roughin",
+   "severity": "Low",
+   "found": "2026-12-24 (overhaul, Dependabot)",
+   "source": "Dependabot alerts on frontend/package-lock.json",
+   "issue": "Frontend dependencies had 13 advisories (2 critical: vite, cross-spawn; 4 high). After the compatible fixes, 4 moderate remain in build-time glob/minimatch under vite-plugin-pwa -> workbox-build; the only offered fix is a major downgrade of vite-plugin-pwa.",
+   "status": "PARTIAL",
+   "owner": "repo:roughin",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "roughin c364196 (2026-12-24): npm audit fix (no --force); vite 8.4.6, axios 1.23.0, react-router 7.18.8, cross-spawn 7.1.2; Vitest 10 passed, build passes; npm audit: 4 moderate (build-time only)"
+   ],
+   "next_action": "Take the vite-plugin-pwa or workbox-build release that moves glob/minimatch forward when it exists"
+  },
+  {
+   "id": "F147",
+   "repo": "blux",
+   "severity": "Medium",
+   "found": "2026-12-24 (overhaul, fresh-clone matrix rerun)",
+   "source": "Fresh-clone integration matrix rerun",
+   "issue": "BLUX's Termux package bundled BluxGPT from packaging/termux/vendor.lock.json (4609cd9), and CI checked that commit out to build it, while the integration tests ran BluxGPT 0175196. A built package therefore lacked the F118 inline-reasoning filter, and nothing compared the two pins.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:blux",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "blux 74b2bda (2026-12-24): vendor lock and CI checkout use the integration pin 11b83a4; tools/integration_targets.py check fails when they differ; test_the_termux_package_bundles_the_pinned_bluxgpt; tests/packaging 9 passed from a fresh clone (after ceb6c10 re-pinned the Termux python-rpds-py fixture, 2026.9.1 having left the Termux pool)"
+   ],
+   "next_action": "None"
+  },
+  {
+   "id": "F148",
+   "repo": "voidforge, blux, axiom",
+   "severity": "Medium",
+   "found": "2026-12-24 (overhaul)",
+   "source": "2026-12-24 independent system audit (owner brief), verified against current source",
+   "issue": "The VoidForge reference client and BLUX's VoidForge adapter caught only connect() errors: creating the local socket (PermissionError under SELinux or a seccomp sandbox), a reset or broken connection, and a reply that is not a protocol response raised uncaught exceptions (a traceback in the client; an unstructured failure with no reason in BLUX). ax doctor's blux10k call was unguarded the same way.",
+   "status": "PARTIAL",
+   "owner": "repo:voidforge",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "blux c1e0fef (2026-12-24): reason voidforge_unavailable with details.cause, or voidforge_invalid_response; 9 test_f148 cases fail on b56d06c",
+    "axiom 57d5e63 (2026-12-24): doctor reports environment.healthy null with the reason; regression test fails on 1272d75",
+    "voidforge d20b5fb on branch overhaul/2026-12 (2026-12-24): client prints 'unavailable (<cause>)' (exit 69) or 'invalid response' (exit 4); device_acceptance.py records the cause; 12 cases fail on 671349e. Not on main: main is protected and the owner's brief forbids bypass pushes"
+   ],
+   "next_action": "Owner merges voidforge overhaul/2026-12 into main (a pull request or their own push)"
   }
  ]
 }
