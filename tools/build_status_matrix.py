@@ -516,6 +516,8 @@ OVH = {
     "blux10k": ("8aee9c0", "overhaul 2026-12: `verify` is strict about managed dotfiles (F124 resolved); report/doctor stay diagnostics; 13 passed"),
     "blux": ("ceb6c10", "overhaul 2026-12: VoidForge adapter failures structured (F148); Termux package bundles the pinned BluxGPT (F147); pins dat eff11ee, blux-gpt 11b83a4; fresh-clone matrix 672 passed, 19 skipped, 0 failed"),
     "axiom": ("57d5e63", "overhaul 2026-12: `ax doctor` reports a blux10k that cannot start instead of a traceback (F148); 15 + 14 passed"),
+    "void.sys": ("9acc618", "overhaul 2026-12: duplicate source names no longer shadow distinct art (F149); 455 original function glyphs, 352 distinct images for 578 drawables, 0 of 1,908 mappings on a generic placeholder (F150); tools unittest 11 OK"),
+    "void.os": ("2374c0b", "overhaul 2026-12: VOID.SYS bundle re-vendored at void.sys 9acc618; components check OK; app/tools 14 OK; offline assembleDebug passes"),
 }
 OVH_BLOCKERS = {"voidforge": ["F148 client fix on branch overhaul/2026-12 (d20b5fb), not merged: main is protected and bypass pushes are not allowed"]}
 for _row in COMPONENTS:

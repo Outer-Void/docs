@@ -7,10 +7,10 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 72,
+  "new": 74,
   "by_status": {
    "PARTIAL": 13,
-   "RESOLVED_VERIFIED": 78,
+   "RESOLVED_VERIFIED": 80,
    "EXTERNAL_BLOCKED": 19,
    "DEFERRED": 10,
    "BLOCKED_LOCAL_ENVIRONMENT": 2,
@@ -2704,6 +2704,47 @@
     "voidforge d20b5fb on branch overhaul/2026-12 (2026-12-24): client prints 'unavailable (<cause>)' (exit 69) or 'invalid response' (exit 4); device_acceptance.py records the cause; 12 cases fail on 671349e. Not on main: main is protected and the owner's brief forbids bypass pushes"
    ],
    "next_action": "Owner merges voidforge overhaul/2026-12 into main (a pull request or their own push)"
+  },
+  {
+   "id": "F149",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-24 (overhaul)",
+   "repo": "void.sys, void.os",
+   "severity": "Medium",
+   "source": "2026-12-24 overhaul icon inventory (owner brief: VOID.SYS graphics), verified against current source",
+   "issue": "Twelve icon names existed twice under void.sys icons/ (for example google/gmail.svg and productivity/gmail.svg). Both export to one drawable and the later folder won, so Gmail, Google Calendar, Docs, Keep, Sheets, Slides, Lens, Translate and YouTube Music shipped the generic category glyph although distinct artwork existed. tools/export_png.sh also skipped silently when rsvg-convert was missing, so stale PNGs could ship.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.sys",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "void.sys efdf67a (2026-12-24): the twelve shadowing copies removed (each name keeps its function-specific drawing); check_svg.sh fails on a shared drawable name; tools/render_png.py renders with the system librsvg and export_png.sh falls back to it; test_icon_sources.py (unique names, every shipped PNG equals its source's rendering) fails on af0050b",
+    "void.os 2374c0b (2026-12-24): AXIOM re-vendored the bundle at void.sys 9acc618; components check OK; app/tools 14 OK; offline assembleDebug passes and the APK carries the synced PNGs byte-for-byte"
+   ],
+   "next_action": "None"
+  },
+  {
+   "id": "F150",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-24 (overhaul)",
+   "repo": "void.sys, void.os",
+   "severity": "Medium",
+   "source": "2026-12-24 independent system audit (owner brief): 578 named PNGs per density but 124 distinct images; 1,363 of 1,908 mappings resolved to generic art. Reproduced exactly at void.sys af0050b",
+   "issue": "Most VOID.SYS apps had no artwork of their own: one category placeholder stood in for up to 58 apps (productivity 58, shopping 55, finance 45, media 43, travel 40, oem 38, devtools 37 ...).",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.sys",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "void.sys 3316706, c037107, 9acc618 (2026-12-24): 455 original function-based glyphs (tools/draw_glyphs.py; never brand marks; one amber accent at most; replaces only sources still holding a shared placeholder). No drawable name or mapping removed",
+    "Measured at 9acc618: 352 distinct images for 578 drawables (was 124); mappings resolving to a glyph shared by 8+ apps 0 of 1,908 (was 1,363); most-shared glyph covers 6 apps with the same function. test_no_generic_glyph_stands_in_for_many_apps fails on af0050b",
+    "Visual review: contact sheets of every new glyph and of all 578 drawables rendered with librsvg and inspected. On-device appearance is not claimed: the OV-65 device checklist is still awaiting the owner's results"
+   ],
+   "next_action": "None for the defect; on-device visual acceptance follows the OV-65 checklist"
   }
  ]
 }
