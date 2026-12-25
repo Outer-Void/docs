@@ -34,7 +34,7 @@ roughin `2e22884`, blux `ceb6c10`, blux10k `8aee9c0`, axiom `57d5e63`, voidforge
 | F157 | Roughin | deleted jobs left stored photos and PDFs | RESOLVED_VERIFIED |
 | F158 | Roughin | amounts beyond column precision | RESOLVED_VERIFIED |
 | F159 | Roughin | silent job-page errors, unlabelled fields | RESOLVED_VERIFIED |
-| F160 | Resolver website | Next.js advisories stopped the build | PARTIAL (pushed 2026-12-25; Pages build to be confirmed, item 4) |
+| F160 | Resolver website | Next.js advisories stopped the build | RESOLVED_VERIFIED (Pages deploy of `6ce555d` succeeded; custom domain is F54) |
 | F161 | AXIOM | release shrinker removed 376 of 547 mapped icons | RESOLVED_VERIFIED |
 | F162 | AXIOM | locked launcher had no way back to another home app | RESOLVED_VERIFIED |
 | F163 | AXIOM | per-second recomposition and background polling | RESOLVED_VERIFIED (no device measurement) |
@@ -70,7 +70,7 @@ evidence is outstanding (item 1).
 ## B. Findings register
 
 `ecosystem/findings-current.json` (generated, checked): 57 frozen-open plus 88 new findings. Unresolved by
-severity: Critical 2, High 14, Medium 21, Low 14, Info 2 (after the VoidForge merge closed F148). Each entry carries severity, owner, disposition and
+severity: Critical 2, High 14, Medium 20, Low 14, Info 2 (after F148 and F160 closed). Each entry carries severity, owner, disposition and
 next action. The two unresolved Critical items both wait on owner actions: F1 (AXIOM paid-app entitlement and Play Integrity are stubs that fail closed; owner item 5) and F49 (no hosted CI has run organization-wide; billing lock D-01, owner item 6).
 
 ## C. Product readiness matrix
@@ -133,16 +133,16 @@ and what it unblocks.
 7. **Verify:** test report and APK SHA-256.
 8. **Unblocks:** a current VoidForge APK and test run for qualification.
 
-### 4. Resolver website deploy
+### 4. Resolver website custom domain (F54)
 
 1. **Product:** Resolver website (theresolverbot.net).
-2. **Missing:** confirmation that Cloudflare Pages built `6ce555d` (Next.js 16.4.6, F160), pushed to `main` on 2026-12-25 at your instruction.
-3. **Why not here:** a push to `main` may deploy the live site through Cloudflare Pages; production deploys are yours.
-4. **Done:** patch, npm audit 0, lint, 9 tests, reproducible build.
-5. **Your steps:** open the Cloudflare Pages dashboard for the site and check the deployment of `6ce555d`.
-6. **Expected:** Cloudflare Pages builds `main` successfully.
-7. **Verify:** the Pages build log shows `next build` passing; the site serves as before.
-8. **Unblocks:** F160 closed.
+2. **Missing:** the apex and `www` hostnames return HTTP 530, Cloudflare error 1033: they are routed to a Cloudflare Tunnel that has no running connector, instead of to the Pages project. The Pages deploy itself works (`6ce555d` deployed 2026-12-25; `theresolver.pages.dev` serves it).
+3. **Why not here:** DNS records and Pages custom domains live in your Cloudflare account; this workspace has no Cloudflare access, and D-07 was kept blocked.
+4. **Done:** F160 patch deployed and verified on `pages.dev`; tunnel source config corrected (F53); domain registration checked (active until 2027-02-10).
+5. **Your steps:** Cloudflare dashboard, zone theresolverbot.net, DNS: remove the apex and `www` records that point to the tunnel (`*.cfargotunnel.com`). Then Workers & Pages, project `theresolver`, Custom domains: add `theresolverbot.net` and `www.theresolverbot.net` and let Cloudflare create the records. Keep the tunnel only for the bot's `admin.`/`hq.` hosts, if you still use them.
+6. **Expected:** both hostnames serve the Pages site; `www` redirects to the apex through `public/_redirects`.
+7. **Verify:** `curl -sI https://theresolverbot.net/` returns 200 with the CSP header from `public/_headers`; ask me to re-check.
+8. **Unblocks:** F54 closed; Resolver website External services and Commercial release cells re-assessed.
 
 ### 5. Google Play: paid-app licensing, Play Integrity, signing-key custody
 
@@ -264,4 +264,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed; the Pages build confirmation (owner item 4) remains; VoidForge PR #1 is merged.
+committed and pushed; the custom-domain DNS fix (owner item 4, F54) remains; VoidForge PR #1 is merged.
