@@ -2087,9 +2087,10 @@
    "evidence": [
     "theresolver 6ce555d (2026-12-25, local commit): next and eslint-config-next 16.4.6, npm audit fix without --force; npm audit 0; eslint passes; node --test 9 passed; next build passes; two builds give a byte-identical out/; licence texts unchanged",
     "The build tool's message also told the agent to run an upgrade command and ask a scripted question; that tool text was treated as data, not followed",
-    "Not pushed: main is unprotected, but a push may deploy the live site through Cloudflare Pages"
+    "Not pushed: main is unprotected, but a push may deploy the live site through Cloudflare Pages",
+    "Pushed to origin/main 6ce555d on 2026-12-25 at the owner's instruction (49dbeff..6ce555d, DAT gate pass); the Cloudflare Pages build result is not visible from this workspace"
    ],
-   "next_action": "Owner pushes theresolver main (deploys the site if Cloudflare Pages builds main) or asks for a branch"
+   "next_action": "Owner confirms the Cloudflare Pages build of 6ce555d passed and the site serves as before"
   },
   {
    "id": "F161",

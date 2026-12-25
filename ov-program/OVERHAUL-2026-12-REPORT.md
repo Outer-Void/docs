@@ -13,7 +13,7 @@ bypass pushes or force-pushes were made. Hosted CI is still locked (D-01), so ev
 **Repositories:** 29 workspace repositories inspected (`er` content EXCLUDED_BY_OWNER_POLICY; GitHub metadata
 only). Anchors (origin/main unless noted): void.sys `75040f3`, void.os `f953e7f`, void.game `48d6e0e`,
 roughin `2e22884`, blux `ceb6c10`, blux10k `8aee9c0`, axiom `57d5e63`, voidforge `671349e` (fix on branch
-`overhaul/2026-12` `d20b5fb`), theresolver `6ce555d` (local, not pushed), vigyl `5637f3d`, resolver
+`overhaul/2026-12` `d20b5fb`), theresolver `6ce555d` (pushed 2026-12-25), vigyl `5637f3d`, resolver
 `63cce8b`, termux-background `49164f6`.
 
 **Corrections (each reproduced by a test that fails on the previous commit, unless noted):**
@@ -35,7 +35,7 @@ roughin `2e22884`, blux `ceb6c10`, blux10k `8aee9c0`, axiom `57d5e63`, voidforge
 | F157 | Roughin | deleted jobs left stored photos and PDFs | RESOLVED_VERIFIED |
 | F158 | Roughin | amounts beyond column precision | RESOLVED_VERIFIED |
 | F159 | Roughin | silent job-page errors, unlabelled fields | RESOLVED_VERIFIED |
-| F160 | Resolver website | Next.js advisories stopped the build | PARTIAL (owner push pending, item 4) |
+| F160 | Resolver website | Next.js advisories stopped the build | PARTIAL (pushed 2026-12-25; Pages build to be confirmed, item 4) |
 | F161 | AXIOM | release shrinker removed 376 of 547 mapped icons | RESOLVED_VERIFIED |
 | F162 | AXIOM | locked launcher had no way back to another home app | RESOLVED_VERIFIED |
 | F163 | AXIOM | per-second recomposition and background polling | RESOLVED_VERIFIED (no device measurement) |
@@ -137,10 +137,10 @@ and what it unblocks.
 ### 4. Resolver website deploy
 
 1. **Product:** Resolver website (theresolverbot.net).
-2. **Missing:** push of local commit `6ce555d` (Next.js 16.4.6, F160) to `main`.
+2. **Missing:** confirmation that Cloudflare Pages built `6ce555d` (Next.js 16.4.6, F160), pushed to `main` on 2026-12-25 at your instruction.
 3. **Why not here:** a push to `main` may deploy the live site through Cloudflare Pages; production deploys are yours.
 4. **Done:** patch, npm audit 0, lint, 9 tests, reproducible build.
-5. **Your steps:** `cd ov-webpages/theresolver && git push origin main` (or ask me to push a branch instead).
+5. **Your steps:** open the Cloudflare Pages dashboard for the site and check the deployment of `6ce555d`.
 6. **Expected:** Cloudflare Pages builds `main` successfully.
 7. **Verify:** the Pages build log shows `next build` passing; the site serves as before.
 8. **Unblocks:** F160 closed.
@@ -265,4 +265,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed, and pushed except theresolver `6ce555d` (owner item 4) and the VoidForge branch merge (owner item 2).
+committed and pushed; the VoidForge branch merge (owner item 2) and the Pages build confirmation (owner item 4) remain.
