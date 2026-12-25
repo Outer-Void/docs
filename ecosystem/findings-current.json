@@ -7,10 +7,10 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 80,
+  "new": 83,
   "by_status": {
    "PARTIAL": 13,
-   "RESOLVED_VERIFIED": 85,
+   "RESOLVED_VERIFIED": 88,
    "EXTERNAL_BLOCKED": 19,
    "DEFERRED": 10,
    "BLOCKED_LOCAL_ENVIRONMENT": 2,
@@ -2872,6 +2872,66 @@
     "Phones (the OV-65 device) honour the lock"
    ],
    "next_action": "Design landscape layouts (or a resizable game viewport) and test on a large-screen emulator; no workaround applied"
+  },
+  {
+   "id": "F157",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-25 (overhaul Phase 6)",
+   "repo": "roughin",
+   "severity": "Medium",
+   "source": "Phase 6 Roughin qualification: source review",
+   "issue": "Deleting a job removed its database rows (PostgreSQL ON DELETE CASCADE; SQLite left Photo rows orphaned) but never the stored photos or estimate PDF in object storage. Account deletion finds stored keys through those rows, so a deleted job's photos also survived account deletion.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "roughin 2e22884 (2026-12-25): delete_job deletes stored files first, keeps the job with 502 if storage fails, then deletes photos and line items explicitly",
+    "test_f157_* (3) fail on c364196; backend 113 passed"
+   ],
+   "next_action": "None for the defect"
+  },
+  {
+   "id": "F158",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-25 (overhaul Phase 6)",
+   "repo": "roughin",
+   "severity": "Low",
+   "source": "Phase 6 Roughin qualification: source review",
+   "issue": "Line-item quantity and unit price were unbounded Decimals stored in Numeric(10, 2) columns. On PostgreSQL an oversize value raises numeric field overflow (an unhandled 500) and sub-cent input is rounded, so the stored item differs from what was entered; a job total could also exceed the invoice column.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "roughin 2e22884 (2026-12-25): at most 10 digits with 2 decimals (the ManualPayment rule), job totals beyond 99,999,999.99 refused with 422; negative prices stay allowed",
+    "test_f158_* (2) fail on c364196. The PostgreSQL overflow is its documented numeric behaviour; PostgreSQL is BLOCKED_LOCAL_ENVIRONMENT here"
+   ],
+   "next_action": "None for the defect"
+  },
+  {
+   "id": "F159",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-25 (overhaul Phase 6)",
+   "repo": "roughin",
+   "severity": "Low",
+   "source": "Phase 6 Roughin qualification: source review",
+   "issue": "The job page awaited every action without handling errors, so a refused action (locked line items, plan limit, photo type or size, PDF failure) did nothing visible; its quantity, price and type fields had no accessible name.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "roughin 2e22884 (2026-12-25): the server's reason is shown in role=alert, the entered item is kept on failure, one action at a time, every field labelled",
+    "JobDetail.test.jsx (2) fails on c364196; Vitest 12 passed; vite build passes"
+   ],
+   "next_action": "None for the defect"
   }
  ]
 }

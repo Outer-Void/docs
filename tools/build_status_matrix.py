@@ -512,7 +512,7 @@ for _row in COMPONENTS:
 # on the previous commits. voidforge's fix is on branch overhaul/2026-12 (protected main, no bypass), so its row keeps
 # the main commit.
 OVH = {
-    "roughin": ("c364196", "overhaul 2026-12: webhook reconciliation for delayed, out-of-order and concurrent Stripe deliveries (F142-F145, migration 0005); frontend advisories 13 -> 4 moderate build-time (F146); backend 108 passed, Vitest 10"),
+    "roughin": ("2e22884", "overhaul 2026-12: webhook reconciliation for delayed, out-of-order and concurrent Stripe deliveries (F142-F145, migration 0005); frontend advisories 13 -> 4 moderate build-time (F146); Phase 6: job deletion removes stored files (F157), amount bounds (F158), job page errors and labels (F159); backend 113 passed, Vitest 12"),
     "blux10k": ("8aee9c0", "overhaul 2026-12: `verify` is strict about managed dotfiles (F124 resolved); report/doctor stay diagnostics; 13 passed"),
     "blux": ("ceb6c10", "overhaul 2026-12: VoidForge adapter failures structured (F148); Termux package bundles the pinned BluxGPT (F147); pins dat eff11ee, blux-gpt 11b83a4; fresh-clone matrix 672 passed, 19 skipped, 0 failed"),
     "axiom": ("57d5e63", "overhaul 2026-12: `ax doctor` reports a blux10k that cannot start instead of a traceback (F148); 15 + 14 passed"),

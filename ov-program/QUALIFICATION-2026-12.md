@@ -33,3 +33,30 @@ been run: no device is attached to this workspace and the owner chose manual ins
 | Accessibility and large fonts | PARTIAL after F153 | clickables carry roles or text; icon cells use the app label; the Easter egg is no longer announced. TalkBack and 200% font-scale passes need the device |
 | Hidden Shooter integration | PASS | `ShooterAccessPolicyTest`, `ProductBoundaryTest` (Settings never references it, only Home reaches it, the entry does not name it); core vendored from void.game `48d6e0e` (components check OK); 34 Shooter tests in the AXIOM suite |
 | BLUX boundary | PASS | `launcherCoreDoesNotRequireBlux` (no BLUX reference in sources, manifest or build file) |
+
+## Phase 6: Roughin (roughin `2e22884`)
+
+Method: source review of every router, the backend suite (113 tests on SQLite), Vitest (12), and the
+production build. PostgreSQL is not available in this environment: anything that depends on its locking or
+type enforcement is BLOCKED_LOCAL_ENVIRONMENT, and SQLite results are not offered as PostgreSQL evidence.
+Stripe and R2 are faked in tests: no real-provider acceptance is claimed (D-05 Stripe test mode, D-02).
+
+| Area | Disposition | Evidence and limits |
+|---|---|---|
+| Registration | PASS | `test_auth`: email normalized, duplicates refused, validation |
+| Authentication, lockout, rate limit | PASS | `test_auth`: uniform failure messages, per-account lockout and expiry, sliding-window rate limit (per instance, documented) |
+| Session refresh and logout | PASS | rotation, reuse revokes every session, hashed storage, httpOnly strict cookie, never in a body |
+| Password change | PASS | needs the current password; other sessions end |
+| Account recovery (password reset, email verification) | BLOCKED | not implemented: needs an email provider (owner decision D-14; `docs/security.md` known gaps) |
+| Tenant isolation | PASS | `test_isolation`: 404 everywhere across tenants, per-tenant invoice numbers, path-mismatch checks |
+| Clients, jobs | PASS | ownership checked on every route; a client with jobs and a job with invoices cannot be deleted |
+| Estimates, line items | PASS after F158 | items lock once an invoice is sent or paid; amounts bounded to the column precision |
+| Invoices (draft, sent, paid, void) | PASS (logic) | `test_invoices`: status only through actions; void deactivates the payment link first (502 and no void if Stripe fails); manual payments are real rows |
+| Invoice payment handling (webhooks) | PASS (logic) / BLOCKED (PostgreSQL) | `test_webhooks` 29 incl. F142-F145 ordering and duplicates; row locking under concurrency needs PostgreSQL |
+| Subscription entitlement | PASS (logic) / BLOCKED (provider) | `require_tier` on clients, jobs, photos and payment links; tiers and prices are the owner's existing configuration (none invented); checkout and portal faked; Stripe test mode is D-05 |
+| Attachments and storage | PASS after F157 | type and size limits, sanitized keys under the user's prefix, signed URLs; job deletion now removes stored files (fails safe) |
+| Exports | PASS | `/users/me/export` returns all owned records without the password hash or tokens |
+| Account deletion | PASS after F157 | refused while a subscription is active; files deleted before rows; storage failure keeps the account |
+| Migrations | PASS (SQLite) / BLOCKED (PostgreSQL) | `test_migrations` 4 |
+| Mobile layout | UNVERIFIED | mobile-first Tailwind layout with bottom navigation reviewed; no browser run in this phase |
+| Accessibility | PARTIAL after F159 | Settings, Login and Invoice pages use labelled fields and alert/status roles; the job page fields now have names; no automated axe or screen-reader run in this phase |
