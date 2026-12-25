@@ -118,7 +118,7 @@ and what it unblocks.
 2. **Missing:** F148 (structured socket and permission failures) is on branch `overhaul/2026-12` (`d20b5fb`), not on `main`.
 3. **Why not here:** `main` is protected; bypass pushes are not allowed (your 2026-12 rule).
 4. **Done:** fix and 12 regression cases on the branch; BLUX and `ax` sides merged.
-5. **Your steps:** open a PR from `overhaul/2026-12` to `main` in Outer-Void/voidforge and merge it under your normal review.
+5. **Your steps:** review and merge PR Outer-Void/voidforge#1 (opened 2026-12-25; 28 tool tests pass on the branch).
 6. **Expected:** `main` contains `d20b5fb`.
 7. **Verify:** `git log origin/main --oneline | grep d20b5fb` (or the merge commit).
 8. **Unblocks:** F148 closed for VoidForge; VoidForge row in the readiness matrix.
@@ -265,4 +265,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed; the VoidForge branch merge (owner item 2) and the Pages build confirmation (owner item 4) remain.
+committed and pushed; merging VoidForge PR #1 (owner item 2) and the Pages build confirmation (owner item 4) remain.

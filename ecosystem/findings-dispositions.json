@@ -1873,9 +1873,10 @@
    "evidence": [
     "blux c1e0fef (2026-12-24): reason voidforge_unavailable with details.cause, or voidforge_invalid_response; 9 test_f148 cases fail on b56d06c",
     "axiom 57d5e63 (2026-12-24): doctor reports environment.healthy null with the reason; regression test fails on 1272d75",
-    "voidforge d20b5fb on branch overhaul/2026-12 (2026-12-24): client prints 'unavailable (<cause>)' (exit 69) or 'invalid response' (exit 4); device_acceptance.py records the cause; 12 cases fail on 671349e. Not on main: main is protected and the owner's brief forbids bypass pushes"
+    "voidforge d20b5fb on branch overhaul/2026-12 (2026-12-24): client prints 'unavailable (<cause>)' (exit 69) or 'invalid response' (exit 4); device_acceptance.py records the cause; 12 cases fail on 671349e. Not on main: main is protected and the owner's brief forbids bypass pushes",
+    "PR Outer-Void/voidforge#1 opened 2026-12-25 at the owner's instruction (overhaul/2026-12 d20b5fb -> main 671349e, no conflicts); unittest discover tools 28 OK in a fresh clone of the branch"
    ],
-   "next_action": "Owner merges voidforge overhaul/2026-12 into main (a pull request or their own push)"
+   "next_action": "Owner reviews and merges Outer-Void/voidforge#1"
   },
   {
    "id": "F149",
