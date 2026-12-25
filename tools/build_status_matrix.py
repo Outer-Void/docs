@@ -517,10 +517,10 @@ OVH = {
     "blux": ("ceb6c10", "overhaul 2026-12: VoidForge adapter failures structured (F148); Termux package bundles the pinned BluxGPT (F147); pins dat eff11ee, blux-gpt 11b83a4; fresh-clone matrix 672 passed, 19 skipped, 0 failed"),
     "axiom": ("57d5e63", "overhaul 2026-12: `ax doctor` reports a blux10k that cannot start instead of a traceback (F148); 15 + 14 passed"),
     "void.sys": ("75040f3", "overhaul 2026-12: duplicate source names no longer shadow distinct art (F149); 455 original function glyphs, 352 distinct images for 578 drawables (F150); generic list derived from the artwork, now empty, so no mapping is routed to a fallback (F152); tools unittest OK"),
-    "void.os": ("9c920a2", "overhaul 2026-12: VOID.SYS bundle at void.sys 75040f3 and Shooter core at void.game 48d6e0e; launcher selects the new artwork for all 1,908 mapped lookups (F152); Phase 5 qualification fixes F153-F155; components check OK; testDebugUnitTest 107 passed; lintDebug 0 errors; assembleDebug and assembleDebugAndroidTest pass"),
+    "void.os": ("f953e7f", "overhaul 2026-12: VOID.SYS bundle at void.sys 75040f3 and Shooter core at void.game 48d6e0e; launcher selects the new artwork (F152) and the release build keeps it (F161); Phase 5 fixes F153-F155; locked-screen exit F162; clock and polling F163; components check OK; testDebugUnitTest 111 passed; lintDebug 0 errors; assembleDebug, assembleRelease (unsigned) and bundleRelease; 16 KB alignment passes on 4 ABIs; notices ok"),
     "void.game": ("48d6e0e", "overhaul 2026-12: graphics overhaul (shaded ships, projectiles, explosions, shield, backdrop, menus) and F151; rendering only; :core:test passes incl. 5 frame-capture tests (vertex budget); :android:assembleDebug passes"),
 }
-OVH_BLOCKERS = {"void.os": ["On-device icon selection, Shooter look and Phase 5 device items not observed: OV-65 checklist with the 2026-12-25 APKs", "F156 large-screen orientation (open)"],
+OVH_BLOCKERS = {"void.os": ["On-device icon selection, Shooter look and Phase 5 device items not observed: OV-65 checklist with the 2026-12-25 APKs", "F156 large-screen visual check (BLOCKED_LOCAL_ENVIRONMENT: no large-screen emulator here)"],
                 "voidforge": ["F148 client fix on branch overhaul/2026-12 (d20b5fb), not merged: main is protected and bypass pushes are not allowed"]}
 for _row in COMPONENTS:
     if _row["repo"] in OVH:

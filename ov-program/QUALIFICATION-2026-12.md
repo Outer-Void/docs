@@ -29,7 +29,7 @@ been run: no device is attached to this workspace and the owner chose manual ins
 | Permissions | PASS | manifest: network state, internet, set wallpaper, camera (kept only as the grantable fallback for F155); notification listener is user-granted in Settings; no undeclared permission is requested |
 | Backup and restore | PASS (rules) after F154 / UNVERIFIED (device) | settings-only rules per owner decision F20; restored widget records from another device no longer block or duplicate widgets. Restoring bound widgets themselves is not supported (AXIOM does not handle ACTION_APPWIDGET_HOST_RESTORED); those panels return to empty |
 | Crash recovery | PASS (logic) / UNVERIFIED (device) | `CrashLoopPolicyTest` (safe mode after repeated start crashes) |
-| Lifecycle, rotation, process recreation | PARTIAL | `VoidGameLifecycleTest`; `MainActivitySavedStateTest` built, not run. Phones: portrait lock. Screens of 600dp and wider at targetSdk 36 ignore the lock (F156, open) |
+| Lifecycle, rotation, process recreation | PARTIAL | `VoidGameLifecycleTest`; `MainActivitySavedStateTest` built, not run. Phones: portrait lock. Screens of 600dp and wider at targetSdk 36 ignore the lock: Shooter letterboxes (FitViewport), state survives recreation; visual check needs a large-screen target (F156, BLOCKED_LOCAL_ENVIRONMENT) |
 | Accessibility and large fonts | PARTIAL after F153 | clickables carry roles or text; icon cells use the app label; the Easter egg is no longer announced. TalkBack and 200% font-scale passes need the device |
 | Hidden Shooter integration | PASS | `ShooterAccessPolicyTest`, `ProductBoundaryTest` (Settings never references it, only Home reaches it, the entry does not name it); core vendored from void.game `48d6e0e` (components check OK); 34 Shooter tests in the AXIOM suite |
 | BLUX boundary | PASS | `launcherCoreDoesNotRequireBlux` (no BLUX reference in sources, manifest or build file) |
@@ -71,3 +71,70 @@ Stripe and R2 are faked in tests: no real-provider acceptance is claimed (D-05 S
 | Resolver website (`6ce555d`, local) | PASS (build) after F160 / not deployed | `next build` was refused by Next.js (16.4.3 in the range of five advisories, none reachable in a static export); patched to 16.4.6, npm audit 0, eslint passes, 9 tests, byte-identical `out/` on rebuild. Not pushed: a push to main may deploy the live site through Cloudflare Pages (owner) |
 | Termux Background (`49164f6`) | PASS (scripts) / UNVERIFIED (device) | `tests/cli_test.sh` and `tests/package_test.sh` pass (2026-12-25); the rebuilt debug APK is byte-identical to the OV-65 one (same commit). On-device check in the OV-65 checklist |
 | BLUX (`ceb6c10`) | PASS (local matrix) / BLOCKED (hosted CI, providers) | unchanged since increment 5: fresh-clone matrix 672 passed, 19 skipped, 0 failed; BLUX-off checks pass. Hosted CI is D-01; model providers need D-02 funding |
+
+## Phase 11: commercial infrastructure (provider-independent)
+
+No pricing, tiers, providers or policies were invented; existing product decisions are kept.
+
+| Product | Model (existing decision) | Disposition | Evidence and limits |
+|---|---|---|---|
+| AXIOM Launcher | paid app, one-time purchase (not a subscription) | PARTIAL / BLOCKED (Play Console) | release fails closed: `IntegrityGate` returns false and `EntitlementManager` never yields Licensed until Play licensing and Integrity are wired (F1, TODO in source). Product signature v1: issuer-key pinning with rotation, expiry and issue-time checks, binding to the app signing certificate, fail-closed parsing (`ProductSignatureCryptoTest` 8). Not bound per installation: that comes from Play licensing. Lock screen now offers a way back to another home app (F162) |
+| VOID.SYS, AXIOM Shooter | standalone; no BLUX | PASS (boundary) | no BLUX references (`ProductBoundaryTest`); bundled copies are vendored, not network-entitled |
+| Roughin | subscription tiers (owner's existing configuration) | PASS (logic) / BLOCKED (Stripe test mode D-05, PostgreSQL) | activation, renewal, cancellation, failed renewal, out-of-order and duplicate events, audit records (F142-F145, `test_webhooks` 29); deletion refused while a subscription is active; secrets only from the environment |
+| Vigyl | standalone | NOT APPLICABLE (no paid entitlement in source) | - |
+| VoidForge | free, members-only | PASS (unchanged) | no purchase path added |
+| Resolver bot | existing payments (OV-57) | PARTIAL / BLOCKED (providers D-02) | OV-57 evidence; 184 tests |
+| BLUX | optional integration | PASS (boundary) | BLUX-off runs pass (increment 5) |
+
+## Phase 12: security and data integrity
+
+| Check | Result |
+|---|---|
+| DAT gate, 29 repositories (`er` excluded by owner policy) | 28 pass. `blhermes-agent` (archived public fork, not shipped) fails on 1,565 findings: all 49 critical in test files, the 132 other matches placeholder-like; values not printed; left unmodified (BLHermes stays archived) |
+| Python dependency advisories (pip-audit, independent of DAT) | Vigyl, Resolver, bluxai.app: none. Roughin: Pillow 13.0.0 GHSA-rr9w-vmjp-9cg9 (ImageMath INT32_MIN / -1), transitive through reportlab; no fixed release exists and Roughin never decodes images with Pillow (F164, deferred) |
+| npm advisories | Resolver website 0 after F160; Roughin frontend 4 moderate build-time (F146, unchanged) |
+| Authorization | Roughin tenant isolation tests; Vigyl every id route reaches an access check (reviewed); AXIOM exports only the HOME activity |
+| Data integrity | job deletion no longer strands stored files (F157); amounts bounded to column precision (F158); widget records from another device dropped safely (F154) |
+| Secrets and signing | no keystore or key material tracked in void.os; release signing only from environment; the exposed key stays untrusted (F81). `~/.config/bluxgpt/.env` is mode 644 (owner item) |
+| Build integrity | VoidForge dependency verification kept on (not weakened) |
+
+## Phase 13: performance and resources
+
+No device measurements are claimed. Changes were made only on clear code evidence.
+
+| Item | Result |
+|---|---|
+| AXIOM per-second recomposition and background wake-ups | fixed (F163): minute-aligned clock, lifecycle-bound off-main media polling |
+| AXIOM other loops | System Panel (1 s) and metrics strip (15 s) already bound to STARTED |
+| AXIOM APK size | debug 59.2 MB; release 45.9 MB (was 38.7 MB only because it dropped 376 icons, F161) |
+| Shooter rendering | combat frame about 8,300 vertices, 3 draw calls, 20,000-vertex budget enforced by capture tests; frame rate on device UNVERIFIED |
+| Roughin queries | list endpoints are single paginated queries; deletion uses bulk deletes |
+| Asset duplication | lint IconDuplicates warnings are intentional VOID.SYS aliases; not removed |
+
+## Phase 14: feature verification
+
+The per-area tables above are the feature inventory for each product: behaviour, the tests or review that
+cover it, the result and the limits. Failure paths exercised in this overhaul include storage failure during
+deletion (F157), oversize and sub-cent input (F158), refused actions in the UI (F159), cross-device restore
+(F154), permission absence (F155), process recreation (instrumented test built, not run), stale and duplicate
+webhook events (F142-F145). Everything needing hardware, hosting or owner accounts is assigned in the
+owner checklist (`OVERHAUL-2026-12-REPORT.md`).
+
+## Phase 15: build and release engineering
+
+| Item | Result |
+|---|---|
+| Debug builds | fresh-clone APKs for AXIOM, VOID.SYS, Shooter, Termux Background; Termux Background byte-identical across rebuilds; VoidForge BLOCKED_LOCAL_ENVIRONMENT |
+| Release builds and shrinker | AXIOM, VOID.SYS assembleRelease (unsigned); AXIOM resource preservation fixed and checked against the APK (F161) |
+| App Bundle | AXIOM bundleRelease passes from a fresh clone of `f953e7f` (47.6 MB, unsigned): all 547 mapped drawables present, libgdx for 4 ABIs |
+| Native libraries, ABI, 16 KB | libgdx for arm64-v8a, armeabi-v7a, x86, x86_64; ELF segments and ZIP offsets 16 KB aligned (`release_native_qa.py`) |
+| Notices | `check_notices.py` ok on the release APK |
+| Signing | not performed: no trusted key exists in this workspace (owner custody) |
+| Publication | none: no tags, releases or uploads |
+
+## Cross-system regression (2026-12-25)
+
+components check OK (VOID.SYS and Shooter vendored copies equal upstream); integration matrix OK;
+contracts check ok (no invariant failures); reassessment exports reproduced 9/9; DAT gate as above;
+suites: AXIOM 111, VOID.SYS tools OK, Shooter core and capture tests, Roughin 113 + Vitest 12, Vigyl 108,
+Resolver 184, Termux Background scripts, BLUX 672 (unchanged inputs since increment 5).

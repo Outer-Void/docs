@@ -2011,15 +2011,16 @@
    "found": "2026-12-25 (overhaul Phase 5)",
    "source": "Phase 5 AXIOM qualification: source review",
    "issue": "AXIOM and the Shooter lock portrait. At targetSdk 36, Android 16 ignores orientation locks on displays 600dp and wider, so on tablets and unfolded foldables MainActivity recreates on rotation and the Shooter receives a landscape surface its layout was not designed for.",
-   "status": "OPEN",
+   "status": "BLOCKED_LOCAL_ENVIRONMENT",
    "owner": "repo:void.os",
    "priority": "P2",
    "stage": "overhaul-2026-12",
    "evidence": [
     "lintDebug (2026-12-25) DiscouragedApi on AndroidManifest.xml lines 35 and 43 (9c920a2)",
-    "Phones (the OV-65 device) honour the lock"
+    "Phones (the OV-65 device) honour the lock",
+    "Reviewed 2026-12-25: every interactive Shooter screen uses a FitViewport updated in resize (landscape letterboxes the portrait world; touch is unprojected through it); LockedModuleScreen reads the live surface size; AXIOM keeps state across recreation (rememberSaveable; MainActivitySavedStateTest built). No code defect found; visual quality on a 600dp+ landscape display needs a tablet or large-screen emulator, which this PRoot environment cannot run"
    ],
-   "next_action": "Design landscape layouts (or a resizable game viewport) and test on a large-screen emulator; no workaround applied"
+   "next_action": "Run AXIOM and the Shooter on a large-screen emulator or tablet; design landscape layouts only if that run shows a problem"
   },
   {
    "id": "F157",
@@ -2089,6 +2090,74 @@
     "Not pushed: main is unprotected, but a push may deploy the live site through Cloudflare Pages"
    ],
    "next_action": "Owner pushes theresolver main (deploys the site if Cloudflare Pages builds main) or asks for a branch"
+  },
+  {
+   "id": "F161",
+   "repo": "void.os",
+   "severity": "High",
+   "found": "2026-12-25 (overhaul Phases 11-15)",
+   "source": "Phase 15 release-engineering review: aapt2 dump resources on the release APK",
+   "issue": "The AXIOM release resource shrinker removed 376 of the 547 drawables named by the bundled VOID.SYS icon map, because they are resolved by name at run time (IconResourceIds) and the shrinker cannot see that. A release AXIOM would have drawn its generated fallback for those apps; the F152 checks ran on debug builds and the source tree only.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.os",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.os 76fc0cc (2026-12-25): res/raw/keep.xml keeps @drawable/*; tools/check_release_icons.py reads the icon map from a built APK and fails when a mapped drawable is absent: 376 missing on the 9c920a2 release APK, 0 on 76fc0cc (release 38.7 -> 45.9 MB)",
+    "Release PNGs are crunched: decoded pixels equal the VOID.SYS sources (walmart, google_docs, chase, bluesky)",
+    "The standalone VOID.SYS release keeps all 572 appfilter and 547 icon-map drawables (no change needed)"
+   ],
+   "next_action": "None for the defect; device check in the OV-65 checklist"
+  },
+  {
+   "id": "F162",
+   "repo": "void.os",
+   "severity": "Low",
+   "found": "2026-12-25 (overhaul Phases 11-15)",
+   "source": "Phase 11 commercial review: entitlement and lock behaviour",
+   "issue": "Release entitlement fails closed until Play licensing exists, and the lock screen offered only CHECK LICENSE and OPEN PLAY STORE. A locked AXIOM holding the home role gave no direct way back to another launcher.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.os",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.os 76fc0cc (2026-12-25): lock screen also offers CHOOSE ANOTHER HOME APP (the safe-mode route); unlocking unchanged; ProductBoundaryTest.lockedLauncherAlwaysOffersAWayBackToAnotherHomeApp (the callback does not exist on 9c920a2)"
+   ],
+   "next_action": "None for the defect; device check in the OV-65 checklist"
+  },
+  {
+   "id": "F163",
+   "repo": "void.os",
+   "severity": "Low",
+   "found": "2026-12-25 (overhaul Phases 11-15)",
+   "source": "Phase 13 performance review: periodic loops in AXIOM UI",
+   "issue": "The launcher updated a LocalDateTime state every second although it shows minutes, so the whole launcher content recomposed each second and the main thread woke every second even in the background; the At-a-Glance panel polled media sessions every 2.2 s on the main thread with no lifecycle bound.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.os",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.os f953e7f (2026-12-25): minute-truncated clock state, sleep to the next minute boundary, re-read on resume (uptime-based delay stops in deep sleep); ClockTickTest 3 cases; media polling only while STARTED and off the main thread",
+    "testDebugUnitTest 111 passed; lintDebug 0 errors. Evidence is from code, not device measurement; battery and frame effects are not claimed"
+   ],
+   "next_action": "None for the defect; device check in the OV-65 checklist"
+  },
+  {
+   "id": "F164",
+   "repo": "roughin",
+   "severity": "Low",
+   "found": "2026-12-25 (overhaul Phase 12)",
+   "source": "pip-audit -r backend/requirements.txt",
+   "issue": "Pillow 13.0.0 (transitive through reportlab) is affected by GHSA-rr9w-vmjp-9cg9: an ImageMath divide or modulo of INT32_MIN by -1 from a crafted TIFF crashes the process. No fixed Pillow release exists yet.",
+   "status": "DEFERRED",
+   "owner": "repo:roughin",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "pip-audit (2026-12-25): one vulnerability, no fix versions",
+    "Roughin never imports Pillow or ImageMath; uploaded photos are stored, not decoded"
+   ],
+   "next_action": "Upgrade Pillow when a fixed release exists"
   }
  ]
 }
