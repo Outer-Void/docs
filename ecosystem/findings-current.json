@@ -9,8 +9,8 @@
   "frozen_open": 57,
   "new": 88,
   "by_status": {
-   "PARTIAL": 14,
-   "RESOLVED_VERIFIED": 91,
+   "PARTIAL": 13,
+   "RESOLVED_VERIFIED": 92,
    "EXTERNAL_BLOCKED": 19,
    "DEFERRED": 11,
    "BLOCKED_LOCAL_ENVIRONMENT": 3,
@@ -19,7 +19,7 @@
   "unresolved_by_severity": {
    "Critical": 2,
    "High": 14,
-   "Medium": 22,
+   "Medium": 21,
    "Low": 14,
    "Info": 2
   }
@@ -2693,7 +2693,7 @@
    "severity": "Medium",
    "source": "2026-12-24 independent system audit (owner brief), verified against current source",
    "issue": "The VoidForge reference client and BLUX's VoidForge adapter caught only connect() errors: creating the local socket (PermissionError under SELinux or a seccomp sandbox), a reset or broken connection, and a reply that is not a protocol response raised uncaught exceptions (a traceback in the client; an unstructured failure with no reason in BLUX). ax doctor's blux10k call was unguarded the same way.",
-   "status": "PARTIAL",
+   "status": "RESOLVED_VERIFIED",
    "owner": "repo:voidforge",
    "priority": "P2",
    "stage": "overhaul-2026-12",
@@ -2702,9 +2702,10 @@
     "blux c1e0fef (2026-12-24): reason voidforge_unavailable with details.cause, or voidforge_invalid_response; 9 test_f148 cases fail on b56d06c",
     "axiom 57d5e63 (2026-12-24): doctor reports environment.healthy null with the reason; regression test fails on 1272d75",
     "voidforge d20b5fb on branch overhaul/2026-12 (2026-12-24): client prints 'unavailable (<cause>)' (exit 69) or 'invalid response' (exit 4); device_acceptance.py records the cause; 12 cases fail on 671349e. Not on main: main is protected and the owner's brief forbids bypass pushes",
-    "PR Outer-Void/voidforge#1 opened 2026-12-25 at the owner's instruction (overhaul/2026-12 d20b5fb -> main 671349e, no conflicts); unittest discover tools 28 OK in a fresh clone of the branch"
+    "PR Outer-Void/voidforge#1 opened 2026-12-25 at the owner's instruction (overhaul/2026-12 d20b5fb -> main 671349e, no conflicts); unittest discover tools 28 OK in a fresh clone of the branch",
+    "voidforge PR #1 merged 2026-12-25 at the owner's instruction (merge commit 71e415f; d20b5fb is on main); no admin override; unittest discover tools 28 OK on the branch head"
    ],
-   "next_action": "Owner reviews and merges Outer-Void/voidforge#1"
+   "next_action": "None"
   },
   {
    "id": "F149",

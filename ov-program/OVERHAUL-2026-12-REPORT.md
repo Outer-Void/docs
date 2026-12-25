@@ -12,8 +12,7 @@ bypass pushes or force-pushes were made. Hosted CI is still locked (D-01), so ev
 
 **Repositories:** 29 workspace repositories inspected (`er` content EXCLUDED_BY_OWNER_POLICY; GitHub metadata
 only). Anchors (origin/main unless noted): void.sys `75040f3`, void.os `f953e7f`, void.game `48d6e0e`,
-roughin `2e22884`, blux `ceb6c10`, blux10k `8aee9c0`, axiom `57d5e63`, voidforge `671349e` (fix on branch
-`overhaul/2026-12` `d20b5fb`), theresolver `6ce555d` (pushed 2026-12-25), vigyl `5637f3d`, resolver
+roughin `2e22884`, blux `ceb6c10`, blux10k `8aee9c0`, axiom `57d5e63`, voidforge `71e415f` (PR #1 merged), theresolver `6ce555d` (pushed 2026-12-25), vigyl `5637f3d`, resolver
 `63cce8b`, termux-background `49164f6`.
 
 **Corrections (each reproduced by a test that fails on the previous commit, unless noted):**
@@ -24,7 +23,7 @@ roughin `2e22884`, blux `ceb6c10`, blux10k `8aee9c0`, axiom `57d5e63`, voidforge
 | F146 | Roughin | frontend advisories 13 -> 4 moderate build-time | PARTIAL |
 | F124 | BLUX10K | `verify` reported success falsely | RESOLVED_VERIFIED |
 | F147 | BLUX | Termux package bundled a stale BluxGPT | RESOLVED_VERIFIED |
-| F148 | BLUX, ax, VoidForge | socket and permission failures unstructured | PARTIAL (VoidForge branch not merged) |
+| F148 | BLUX, ax, VoidForge | socket and permission failures unstructured | RESOLVED_VERIFIED (VoidForge PR #1 merged 2026-12-25) |
 | F149, F150 | VOID.SYS | shadowed sources; 124 -> 352 distinct icons, 455 original glyphs | RESOLVED_VERIFIED |
 | F151 | Shooter | line-pass artifacts, missing blend function; graphics overhaul | RESOLVED_VERIFIED (device look UNVERIFIED) |
 | F152 | VOID.SYS, AXIOM | stale generic list: 1,363 lookups drew the fallback | RESOLVED_VERIFIED |
@@ -71,7 +70,7 @@ evidence is outstanding (item 1).
 ## B. Findings register
 
 `ecosystem/findings-current.json` (generated, checked): 57 frozen-open plus 88 new findings. Unresolved by
-severity: Critical 2, High 14, Medium 22, Low 14, Info 2. Each entry carries severity, owner, disposition and
+severity: Critical 2, High 14, Medium 21, Low 14, Info 2 (after the VoidForge merge closed F148). Each entry carries severity, owner, disposition and
 next action. The two unresolved Critical items both wait on owner actions: F1 (AXIOM paid-app entitlement and Play Integrity are stubs that fail closed; owner item 5) and F49 (no hosted CI has run organization-wide; billing lock D-01, owner item 6).
 
 ## C. Product readiness matrix
@@ -118,7 +117,7 @@ and what it unblocks.
 2. **Missing:** F148 (structured socket and permission failures) is on branch `overhaul/2026-12` (`d20b5fb`), not on `main`.
 3. **Why not here:** `main` is protected; bypass pushes are not allowed (your 2026-12 rule).
 4. **Done:** fix and 12 regression cases on the branch; BLUX and `ax` sides merged.
-5. **Your steps:** review and merge PR Outer-Void/voidforge#1 (opened 2026-12-25; 28 tool tests pass on the branch).
+5. **Your steps:** none. Done 2026-12-25: PR Outer-Void/voidforge#1 merged at your instruction (merge commit `71e415f`).
 6. **Expected:** `main` contains `d20b5fb`.
 7. **Verify:** `git log origin/main --oneline | grep d20b5fb` (or the merge commit).
 8. **Unblocks:** F148 closed for VoidForge; VoidForge row in the readiness matrix.
@@ -265,4 +264,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed; merging VoidForge PR #1 (owner item 2) and the Pages build confirmation (owner item 4) remain.
+committed and pushed; the Pages build confirmation (owner item 4) remains; VoidForge PR #1 is merged.
