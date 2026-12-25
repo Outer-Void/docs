@@ -7,10 +7,10 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 74,
+  "new": 75,
   "by_status": {
    "PARTIAL": 13,
-   "RESOLVED_VERIFIED": 80,
+   "RESOLVED_VERIFIED": 81,
    "EXTERNAL_BLOCKED": 19,
    "DEFERRED": 10,
    "BLOCKED_LOCAL_ENVIRONMENT": 2,
@@ -2745,6 +2745,28 @@
     "Visual review: contact sheets of every new glyph and of all 578 drawables rendered with librsvg and inspected. On-device appearance is not claimed: the OV-65 device checklist is still awaiting the owner's results"
    ],
    "next_action": "None for the defect; on-device visual acceptance follows the OV-65 checklist"
+  },
+  {
+   "id": "F151",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-24 (overhaul)",
+   "repo": "void.game, void.os",
+   "severity": "Low",
+   "source": "2026-12-24 overhaul Shooter graphics review: frames captured through the real draw code (ShapeCapture, no GL) and rasterized",
+   "issue": "In ShapeRenderer's line pass, rectLine draws a rectangle outline and arc draws its two radii. The Shooter drew its thick strokes and arcs in the line pass, so player and enemy bolts appeared as hollow double hairlines, the carrier's heavy edges as outlines, and the Void Core's six rim arcs as a pinwheel of wedges. Three screens also enabled blending without setting a blend function (GL default ONE/ZERO until a SpriteBatch changed it).",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.game",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "void.game 48d6e0e (2026-12-24): thick strokes are filled quads, arcs are polylines, blend function set explicitly; graphics overhaul (ShooterArt, layered backdrop, menus). Before/after frames captured from c5ce555 and 48d6e0e and inspected",
+    "Rendering only: GameScreen diff touches draw code, a visual Shockwave pool and the Particle->Spark move; :core:test passes (existing rules, input, lifecycle tests plus 5 capture tests with a 20,000-vertex budget); combat frame ~8,300 vertices, ~3 draw calls, no textures",
+    "void.os c32921d: AXIOM re-vendored the core; components check OK; testDebugUnitTest 99 passed; assembleDebug passes; captured frames byte-identical between the standalone and AXIOM hosts",
+    "On-device appearance and frame rate are not claimed: the OV-65 device checklist is still awaiting the owner's results"
+   ],
+   "next_action": "None for the defect; on-device visual and frame-rate acceptance follows the OV-65 checklist"
   }
  ]
 }
