@@ -1951,6 +1951,75 @@
     "Earlier OV-65 APKs (2026-11-10) are superseded for AXIOM, VOID.SYS and Shooter and not evidence; the new set is in Download/OV-65-2026-12. On-device selection not yet observed (OV-65 owner checklist)"
    ],
    "next_action": "Owner confirms on the device with the 2026-12-25 APKs (OV-65 checklist)"
+  },
+  {
+   "id": "F153",
+   "repo": "void.os",
+   "severity": "Medium",
+   "found": "2026-12-25 (overhaul Phase 5)",
+   "source": "Phase 5 AXIOM qualification: source review",
+   "issue": "The Home wordmark, the only entry to the hidden AXIOM Shooter, set onLongClickLabel \"Open hidden AXIOM Shooter\". TalkBack reads that label, so the Easter egg was announced to every screen-reader user, against the rule that it is not exposed through normal launcher UI.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.os",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.os 9c920a2 (2026-12-25): label removed, long-press kept for all users; ProductBoundaryTest.hiddenEntryPointDoesNotNameTheShooterToAccessibilityServices fails on 7882ce4",
+    "TalkBack announcement on the device not yet observed"
+   ],
+   "next_action": "None for the defect; device check in the OV-65 checklist"
+  },
+  {
+   "id": "F154",
+   "repo": "void.os",
+   "severity": "Medium",
+   "found": "2026-12-25 (overhaul Phase 5)",
+   "source": "Phase 5 AXIOM qualification: source review",
+   "issue": "Backup restores panel_widgets but not the host's widget IDs (AXIOM does not handle ACTION_APPWIDGET_HOST_RESTORED). A restored record could carry the same number the new device's host allocates; commit then refused setup as \"Widget is already assigned\", or two panels showed one widget and removing one deleted the other's.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.os",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.os 9c920a2 (2026-12-25): panel records the host does not own are dropped before allocation and in the recovery sweep; owned IDs with a missing provider are kept for replace",
+    "WidgetTransactionsTest.restoredRecordFromAnotherDeviceCannotBlockOrShareANewWidget and recoveryDropsRecordsTheHostDoesNotOwn fail on 7882ce4 (IllegalStateException: Widget is already assigned)",
+    "Restoring bound widgets is not supported; those panels return to empty"
+   ],
+   "next_action": "None for the defect; device check in the OV-65 checklist"
+  },
+  {
+   "id": "F155",
+   "repo": "void.os",
+   "severity": "Medium",
+   "found": "2026-12-25 (overhaul Phase 5)",
+   "source": "Phase 5 AXIOM qualification: source review",
+   "issue": "The System Panel flashlight required the CAMERA permission, which AXIOM never requests, so every tap opened the Settings app instead of toggling the torch. The tile state also started as off each time the panel opened, so with the torch already on the first tap did nothing.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.os",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.os 9c920a2 (2026-12-25): toggles with setTorchMode (no CAMERA permission needed), mirrors the torch through CameraManager.TorchCallback while the panel is shown, opens AXIOM's app info on SecurityException",
+    "No JVM harness for CameraManager: torch behaviour on the device is UNVERIFIED until the OV-65 checklist"
+   ],
+   "next_action": "None for the defect; device check in the OV-65 checklist"
+  },
+  {
+   "id": "F156",
+   "repo": "void.os",
+   "severity": "Low",
+   "found": "2026-12-25 (overhaul Phase 5)",
+   "source": "Phase 5 AXIOM qualification: source review",
+   "issue": "AXIOM and the Shooter lock portrait. At targetSdk 36, Android 16 ignores orientation locks on displays 600dp and wider, so on tablets and unfolded foldables MainActivity recreates on rotation and the Shooter receives a landscape surface its layout was not designed for.",
+   "status": "OPEN",
+   "owner": "repo:void.os",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "lintDebug (2026-12-25) DiscouragedApi on AndroidManifest.xml lines 35 and 43 (9c920a2)",
+    "Phones (the OV-65 device) honour the lock"
+   ],
+   "next_action": "Design landscape layouts (or a resizable game viewport) and test on a large-screen emulator; no workaround applied"
   }
  ]
 }
