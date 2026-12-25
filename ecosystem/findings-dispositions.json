@@ -1,7 +1,7 @@
 {
  "format": "outer-void-findings-dispositions v1",
  "note": "Hand-authored current dispositions of the frozen findings (reassessment/open-findings.json, 2026-10-27) plus findings discovered after the freeze. tools/build_findings_current.py joins them into findings-current.json. Frozen rows are never edited; this file records what is true now, with evidence.",
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "dispositions": {
   "F1": {
    "status": "PARTIAL",
@@ -1908,7 +1908,8 @@
    "evidence": [
     "void.sys 3316706, c037107, 9acc618 (2026-12-24): 455 original function-based glyphs (tools/draw_glyphs.py; never brand marks; one amber accent at most; replaces only sources still holding a shared placeholder). No drawable name or mapping removed",
     "Measured at 9acc618: 352 distinct images for 578 drawables (was 124); mappings resolving to a glyph shared by 8+ apps 0 of 1,908 (was 1,363); most-shared glyph covers 6 apps with the same function. test_no_generic_glyph_stands_in_for_many_apps fails on af0050b",
-    "Visual review: contact sheets of every new glyph and of all 578 drawables rendered with librsvg and inspected. On-device appearance is not claimed: the OV-65 device checklist is still awaiting the owner's results"
+    "Visual review: contact sheets of every new glyph and of all 578 drawables rendered with librsvg and inspected. On-device appearance is not claimed: the OV-65 device checklist is still awaiting the owner's results",
+    "Correction 2026-12-25 (owner's independent audit): the increment 8 check proved the artwork was packaged, not that AXIOM selected it. void.sys generic_drawables.json still named the 468 former placeholders, so AXIOM served its generated fallback for 1,363 lookups until F152. The 0-of-1,908 figure holds for the artwork only"
    ],
    "next_action": "None for the defect; on-device visual acceptance follows the OV-65 checklist"
   },
@@ -1930,6 +1931,26 @@
     "On-device appearance and frame rate are not claimed: the OV-65 device checklist is still awaiting the owner's results"
    ],
    "next_action": "None for the defect; on-device visual and frame-rate acceptance follows the OV-65 checklist"
+  },
+  {
+   "id": "F152",
+   "repo": "void.sys, void.os",
+   "severity": "High",
+   "found": "2026-12-25 (owner's independent audit after overhaul increment 9)",
+   "source": "Owner audit; reproduced: void.sys tools/generic_drawables.py derive() at af0050b yields exactly the committed 468 names, and AXIOM's bundled map sent 1,363 of 1,908 lookups to names in that list",
+   "issue": "generic_drawables.json was a hand-kept list, never regenerated after the F150 artwork. BundledVoidSysIconProvider treats a listed name as a category placeholder and draws AXIOM's generated fallback instead, so the new artwork was in the APK but AXIOM never showed it for 1,363 lookups. The increment 8 check verified packaging only.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void.sys",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "void.sys 75040f3: tools/generic_drawables.py derives the list from the artwork (names whose xxxhdpi image is shared by 8 or more, the rule that produced the old list); now []; test_generic_list_names_exactly_the_shared_placeholders fails on the stale list; build_pack.sh runs --check",
+    "void.os 7882ce4: VoidSysIconSelector is the provider's bundled-pack decision, used by BundledVoidSysIconProvider; VoidSysIconSelectionTest runs it over the real bundled assets: all 1,908 mapped lookups select bundled art that ships, 16 apps from former placeholder groups get their own art, list equals the bundle's shared images, a placeholder still gets the category fallback, unmapped apps still fall through. 3 of 5 fail on the stale bundle",
+    "void.os 7882ce4: components check OK; testDebugUnitTest 104 passed; app/tools 14 OK; assembleDebug passes",
+    "Fresh-clone APK 1ef1dd0a... (com.outervoid.axiom.ov65): assets/voidsys_generic_drawables.json is [], icon map equals void.sys, new PNGs byte-identical to the VOID.SYS APK",
+    "Earlier OV-65 APKs (2026-11-10) are superseded for AXIOM, VOID.SYS and Shooter and not evidence; the new set is in Download/OV-65-2026-12. On-device selection not yet observed (OV-65 owner checklist)"
+   ],
+   "next_action": "Owner confirms on the device with the 2026-12-25 APKs (OV-65 checklist)"
   }
  ]
 }
