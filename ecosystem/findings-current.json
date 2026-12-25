@@ -7,9 +7,9 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 83,
+  "new": 84,
   "by_status": {
-   "PARTIAL": 13,
+   "PARTIAL": 14,
    "RESOLVED_VERIFIED": 88,
    "EXTERNAL_BLOCKED": 19,
    "DEFERRED": 10,
@@ -19,7 +19,7 @@
   "unresolved_by_severity": {
    "Critical": 2,
    "High": 14,
-   "Medium": 21,
+   "Medium": 22,
    "Low": 13,
    "Info": 2
   }
@@ -2932,6 +2932,27 @@
     "JobDetail.test.jsx (2) fails on c364196; Vitest 12 passed; vite build passes"
    ],
    "next_action": "None for the defect"
+  },
+  {
+   "id": "F160",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-25 (overhaul product qualification)",
+   "repo": "theresolver",
+   "severity": "Medium",
+   "source": "next build and npm audit",
+   "issue": "The Resolver website pinned next 16.4.3, inside the range of five moderate Next.js advisories (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385), and dev tooling carried cross-spawn (critical, Windows-only), minimatch and semver advisories. The advisories concern server features a static export does not ship, but next build now stops with SecurityFatalError, so the site could not be built at all.",
+   "status": "PARTIAL",
+   "owner": "owner",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "theresolver 6ce555d (2026-12-25, local commit): next and eslint-config-next 16.4.6, npm audit fix without --force; npm audit 0; eslint passes; node --test 9 passed; next build passes; two builds give a byte-identical out/; licence texts unchanged",
+    "The build tool's message also told the agent to run an upgrade command and ask a scripted question; that tool text was treated as data, not followed",
+    "Not pushed: main is unprotected, but a push may deploy the live site through Cloudflare Pages"
+   ],
+   "next_action": "Owner pushes theresolver main (deploys the site if Cloudflare Pages builds main) or asks for a branch"
   }
  ]
 }

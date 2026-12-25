@@ -60,3 +60,14 @@ Stripe and R2 are faked in tests: no real-provider acceptance is claimed (D-05 S
 | Migrations | PASS (SQLite) / BLOCKED (PostgreSQL) | `test_migrations` 4 |
 | Mobile layout | UNVERIFIED | mobile-first Tailwind layout with bottom navigation reviewed; no browser run in this phase |
 | Accessibility | PARTIAL after F159 | Settings, Login and Invoice pages use labelled fields and alert/status roles; the job page fields now have names; no automated axe or screen-reader run in this phase |
+
+## Products: Vigyl, VoidForge, Resolver, Termux Background, BLUX
+
+| Product (commit) | Disposition | Evidence and limits |
+|---|---|---|
+| Vigyl (`5637f3d`) | PASS (backend) / BLOCKED (delivery providers) | backend 108 passed, ruff clean (2026-12-25; the scratch venv first lacked the declared `httpx` dev dependency, an environment gap). Every id route reaches `access.membership`, `access.caregiver` or `access.visible_task` (reviewed route by route). Browser accessibility evidence is OV-56 (axe-core). Push/SMS delivery needs providers (owner) |
+| VoidForge (`671349e`; F148 on branch `overhaul/2026-12` `d20b5fb`) | PARTIAL / BLOCKED_LOCAL_ENVIRONMENT | free and members-only (unchanged). This workspace cannot build or test it: the offline Gradle cache lacks its artifacts and dependency verification (correctly) refuses unlisted checksums when resolving online. Latest evidence: OV-59 on `671349e`, F148 branch tests (increment 4). Merge of the branch into protected main is an owner action |
+| Resolver bot (`63cce8b`) | PASS (logic) / BLOCKED (providers) | 184 passed (2026-12-25). Payments and Telegram need live credentials (OV-57, D-02) |
+| Resolver website (`6ce555d`, local) | PASS (build) after F160 / not deployed | `next build` was refused by Next.js (16.4.3 in the range of five advisories, none reachable in a static export); patched to 16.4.6, npm audit 0, eslint passes, 9 tests, byte-identical `out/` on rebuild. Not pushed: a push to main may deploy the live site through Cloudflare Pages (owner) |
+| Termux Background (`49164f6`) | PASS (scripts) / UNVERIFIED (device) | `tests/cli_test.sh` and `tests/package_test.sh` pass (2026-12-25); the rebuilt debug APK is byte-identical to the OV-65 one (same commit). On-device check in the OV-65 checklist |
+| BLUX (`ceb6c10`) | PASS (local matrix) / BLOCKED (hosted CI, providers) | unchanged since increment 5: fresh-clone matrix 672 passed, 19 skipped, 0 failed; BLUX-off checks pass. Hosted CI is D-01; model providers need D-02 funding |
