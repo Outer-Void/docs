@@ -136,10 +136,10 @@ and what it unblocks.
 ### 4. Resolver website www redirect (F165)
 
 1. **Product:** Resolver website (theresolverbot.net).
-2. **Missing:** `www.theresolverbot.net` should redirect (301) to the apex; it serves the page directly. F54 (error 1033) was fixed by you on 2026-12-26 and is verified.
+2. **Missing:** `www.theresolverbot.net` should redirect (301) to the apex for every path; since 2026-12-26 only the root redirects (the rule needs the wildcard or dynamic-path form below). Email obfuscation is off and verified. F54 (error 1033) was fixed by you on 2026-12-26 and is verified.
 3. **Why not here:** Cloudflare Pages ignores the domain-level line in `public/_redirects`; the redirect has to be a Redirect Rule in your Cloudflare zone, which this workspace cannot reach.
 4. **Done:** both hostnames verified 200 with the security headers; canonical links already point to the apex, so this is low impact.
-5. **Your steps:** Cloudflare, zone theresolverbot.net, Rules, Redirect Rules, Create: "Redirect from WWW to root" template (or: hostname equals `www.theresolverbot.net`; dynamic target `concat("https://theresolverbot.net", http.request.uri.path)`; 301; preserve query string). Optional: Security, Settings, turn off Email Address Obfuscation if you want the served page to match the build.
+5. **Your steps:** Cloudflare, zone theresolverbot.net, Rules, Redirect Rules, edit the rule: wildcard `https://www.theresolverbot.net/*` to `https://theresolverbot.net/${1}` (or hostname equals `www.theresolverbot.net`, no path condition, dynamic target `concat("https://theresolverbot.net", http.request.uri.path)`); 301; preserve query string.
 6. **Expected:** `curl -sI https://www.theresolverbot.net/x` returns 301 with `location: https://theresolverbot.net/x`.
 7. **Verify:** ask me to re-check; I then replace the dead `_redirects` line and its file-only test.
 8. **Unblocks:** F165 closed.

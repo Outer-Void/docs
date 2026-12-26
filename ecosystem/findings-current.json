@@ -9,9 +9,9 @@
   "frozen_open": 57,
   "new": 89,
   "by_status": {
-   "PARTIAL": 12,
+   "PARTIAL": 13,
    "RESOLVED_VERIFIED": 94,
-   "EXTERNAL_BLOCKED": 19,
+   "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
    "BLOCKED_LOCAL_ENVIRONMENT": 3,
    "OPEN": 7
@@ -3050,15 +3050,16 @@
    "severity": "Low",
    "source": "external check of the custom domain",
    "issue": "www.theresolverbot.net serves the site with HTTP 200 instead of the intended 301 to the apex: public/_redirects uses an absolute-URL source, which Cloudflare Pages does not apply (domain-level redirects need a Redirect Rule or Bulk Redirect). tests/site.test.mjs checks only that the line exists. Impact is limited: every page carries a canonical link to the apex. Separately, the zone's Email Address Obfuscation rewrites the mailto link on the custom domain.",
-   "status": "EXTERNAL_BLOCKED",
+   "status": "PARTIAL",
    "owner": "owner",
    "priority": "P2",
    "stage": "overhaul-2026-12",
    "decision": null,
    "evidence": [
-    "curl 2026-12-26T03:28Z: www.theresolverbot.net 200, no Location header; page identical to the apex; canonical https://theresolverbot.net/"
+    "curl 2026-12-26T03:28Z: www.theresolverbot.net 200, no Location header; page identical to the apex; canonical https://theresolverbot.net/",
+    "Owner added a Redirect Rule and turned off Email Address Obfuscation (2026-12-26). Checked 2026-12-26T14:17Z: www root 301 to https://theresolverbot.net/; www /features/, /docs/, /changelog/, /how-to/?x=1 still 200 (rule covers the root only); apex page now byte-identical to theresolver.pages.dev"
    ],
-   "next_action": "Owner adds a Cloudflare Redirect Rule (www.theresolverbot.net/* -> https://theresolverbot.net/${1}, 301, keep query); then the dead _redirects line and its test can be replaced with a live check"
+   "next_action": "Owner widens the rule to every path (wildcard https://www.theresolverbot.net/* -> https://theresolverbot.net/${1}, or hostname-only filter with a dynamic path target), then the dead _redirects line and its file-only test are replaced"
   }
  ]
 }
