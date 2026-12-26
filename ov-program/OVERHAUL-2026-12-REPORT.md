@@ -69,8 +69,8 @@ evidence is outstanding (item 1).
 
 ## B. Findings register
 
-`ecosystem/findings-current.json` (generated, checked): 57 frozen-open plus 88 new findings. Unresolved by
-severity: Critical 2, High 14, Medium 20, Low 14, Info 2 (after F148 and F160 closed). Each entry carries severity, owner, disposition and
+`ecosystem/findings-current.json` (generated, checked): 57 frozen-open plus 89 new findings. Unresolved by
+severity: Critical 2, High 13, Medium 20, Low 15, Info 2 (after F148, F160 and F54 closed and F165 opened). Each entry carries severity, owner, disposition and
 next action. The two unresolved Critical items both wait on owner actions: F1 (AXIOM paid-app entitlement and Play Integrity are stubs that fail closed; owner item 5) and F49 (no hosted CI has run organization-wide; billing lock D-01, owner item 6).
 
 ## C. Product readiness matrix
@@ -133,16 +133,16 @@ and what it unblocks.
 7. **Verify:** test report and APK SHA-256.
 8. **Unblocks:** a current VoidForge APK and test run for qualification.
 
-### 4. Resolver website custom domain (F54)
+### 4. Resolver website www redirect (F165)
 
 1. **Product:** Resolver website (theresolverbot.net).
-2. **Missing:** the apex and `www` hostnames return HTTP 530, Cloudflare error 1033: they are routed to a Cloudflare Tunnel that has no running connector, instead of to the Pages project. The Pages deploy itself works (`6ce555d` deployed 2026-12-25; `theresolver.pages.dev` serves it).
-3. **Why not here:** DNS records and Pages custom domains live in your Cloudflare account; this workspace has no Cloudflare access, and D-07 was kept blocked.
-4. **Done:** F160 patch deployed and verified on `pages.dev`; tunnel source config corrected (F53); domain registration checked (active until 2027-02-10).
-5. **Your steps:** Cloudflare dashboard, zone theresolverbot.net, DNS: remove the apex and `www` records that point to the tunnel (`*.cfargotunnel.com`). Then Workers & Pages, project `theresolver`, Custom domains: add `theresolverbot.net` and `www.theresolverbot.net` and let Cloudflare create the records. Keep the tunnel only for the bot's `admin.`/`hq.` hosts, if you still use them.
-6. **Expected:** both hostnames serve the Pages site; `www` redirects to the apex through `public/_redirects`.
-7. **Verify:** `curl -sI https://theresolverbot.net/` returns 200 with the CSP header from `public/_headers`; ask me to re-check.
-8. **Unblocks:** F54 closed; Resolver website External services and Commercial release cells re-assessed.
+2. **Missing:** `www.theresolverbot.net` should redirect (301) to the apex; it serves the page directly. F54 (error 1033) was fixed by you on 2026-12-26 and is verified.
+3. **Why not here:** Cloudflare Pages ignores the domain-level line in `public/_redirects`; the redirect has to be a Redirect Rule in your Cloudflare zone, which this workspace cannot reach.
+4. **Done:** both hostnames verified 200 with the security headers; canonical links already point to the apex, so this is low impact.
+5. **Your steps:** Cloudflare, zone theresolverbot.net, Rules, Redirect Rules, Create: "Redirect from WWW to root" template (or: hostname equals `www.theresolverbot.net`; dynamic target `concat("https://theresolverbot.net", http.request.uri.path)`; 301; preserve query string). Optional: Security, Settings, turn off Email Address Obfuscation if you want the served page to match the build.
+6. **Expected:** `curl -sI https://www.theresolverbot.net/x` returns 301 with `location: https://theresolverbot.net/x`.
+7. **Verify:** ask me to re-check; I then replace the dead `_redirects` line and its file-only test.
+8. **Unblocks:** F165 closed.
 
 ### 5. Google Play: paid-app licensing, Play Integrity, signing-key custody
 
@@ -264,4 +264,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed; the custom-domain DNS fix (owner item 4, F54) remains; VoidForge PR #1 is merged.
+committed and pushed; the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged.
