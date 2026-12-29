@@ -1,7 +1,7 @@
 {
  "format": "outer-void-findings-dispositions v1",
  "note": "Hand-authored current dispositions of the frozen findings (reassessment/open-findings.json, 2026-10-27) plus findings discovered after the freeze. tools/build_findings_current.py joins them into findings-current.json. Frozen rows are never edited; this file records what is true now, with evidence.",
- "as_of": "2026-12-25",
+ "as_of": "2026-12-29",
  "dispositions": {
   "F1": {
    "status": "PARTIAL",
@@ -2181,6 +2181,23 @@
     "Owner added a Redirect Rule and turned off Email Address Obfuscation (2026-12-26). Checked 2026-12-26T14:17Z: www root 301 to https://theresolverbot.net/; www /features/, /docs/, /changelog/, /how-to/?x=1 still 200 (rule covers the root only); apex page now byte-identical to theresolver.pages.dev"
    ],
    "next_action": "Owner widens the rule to every path (wildcard https://www.theresolverbot.net/* -> https://theresolverbot.net/${1}, or hostname-only filter with a dynamic path target), then the dead _redirects line and its file-only test are replaced"
+  },
+  {
+   "id": "F166",
+   "repo": "voidforge",
+   "severity": "Low",
+   "found": "2026-12-29",
+   "source": "local run of VoidForge's CI steps",
+   "issue": "The CI licence gate (tools/license_report.py) fails on main: the release SBOM lists the first-party module dev.voidforge:integration (added in Stage 22), but the gate's first-party list names only app and core. Hosted CI does not run (D-01), so the failure was not visible.",
+   "status": "PARTIAL",
+   "owner": "repo:voidforge",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "voidforge 71e415f (2026-12-29): 61 components, 1 license failure (dev.voidforge:integration)",
+    "Branch license-gate-integration 638c693, PR Outer-Void/voidforge#2 (2026-12-29): 61 components, 0 failures; the extended test fails on the old list; 28 tool tests OK"
+   ],
+   "next_action": "Owner reviews and merges PR #2"
   }
  ]
 }

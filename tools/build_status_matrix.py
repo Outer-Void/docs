@@ -406,7 +406,7 @@ for _row in COMPONENTS:
 # graduated write classes (all locked), Termux signer pinning, set rollback; device evidence per class needs D-03.
 OV59 = {
     "voidforge": ("671349e", "OV-59: local confirmation screen F5 (partial), graduated write classes (none qualified, all locked), Termux signer pinning F87, private-state docs F86; core 96 and integration 13 tests; assembleDebug/Release, lintDebug, detekt, spotless, source policy, tools tests OK; DAT gate pass"),
-    "termux-background": ("49164f6", "OV-59: set rolls back the image on a failed properties write F57; cli and package tests pass (rebuilt .deb); issue triage F79; DAT gate pass"),
+    "termux-background": ("49164f6", "OV-59: set rolls back the image on a failed properties write F57; cli and package tests pass (rebuilt .deb); issue triage F79; DAT gate pass. 2026-12-29: debug and release build, 10 + 10 unit tests, lint 0 errors, cli and package tests, shellcheck clean; debug APK contents equal the OV-65 APK"),
 }
 OV59_BLOCKERS = {
     "voidforge": ["Every write class locked until per-class device evidence (F5, D-03)"],
@@ -518,11 +518,11 @@ OVH = {
     "axiom": ("57d5e63", "overhaul 2026-12: `ax doctor` reports a blux10k that cannot start instead of a traceback (F148); 15 + 14 passed"),
     "void.sys": ("75040f3", "overhaul 2026-12: duplicate source names no longer shadow distinct art (F149); 455 original function glyphs, 352 distinct images for 578 drawables (F150); generic list derived from the artwork, now empty, so no mapping is routed to a fallback (F152); tools unittest OK"),
     "void.os": ("f953e7f", "overhaul 2026-12: VOID.SYS bundle at void.sys 75040f3 and Shooter core at void.game 48d6e0e; launcher selects the new artwork (F152) and the release build keeps it (F161); Phase 5 fixes F153-F155; locked-screen exit F162; clock and polling F163; components check OK; testDebugUnitTest 111 passed; lintDebug 0 errors; assembleDebug, assembleRelease (unsigned) and bundleRelease; 16 KB alignment passes on 4 ABIs; notices ok"),
-    "voidforge": ("71e415f", "overhaul 2026-12: F148 integration client merged (PR #1): structured socket, permission and malformed-reply failures; unittest discover tools 28 OK"),
+    "voidforge": ("71e415f", "overhaul 2026-12: F148 integration client merged (PR #1): structured socket, permission and malformed-reply failures; unittest discover tools 28 OK. 2026-12-29 at 71e415f: full CI Gradle task list passes with strict dependency verification; core 96, integration 13, lint 0 errors; licence gate fails on main (F166, fix in PR #2)"),
     "void.game": ("48d6e0e", "overhaul 2026-12: graphics overhaul (shaded ships, projectiles, explosions, shield, backdrop, menus) and F151; rendering only; :core:test passes incl. 5 frame-capture tests (vertex budget); :android:assembleDebug passes"),
 }
 OVH_BLOCKERS = {"void.os": ["On-device icon selection, Shooter look and Phase 5 device items not observed: OV-65 checklist with the 2026-12-25 APKs", "F156 large-screen visual check (BLOCKED_LOCAL_ENVIRONMENT: no large-screen emulator here)"],
-                "voidforge": ["Gradle build and tests BLOCKED_LOCAL_ENVIRONMENT here (offline cache incomplete; dependency verification kept on)"]}
+                "voidforge": ["CI licence gate fails on main until PR #2 is merged (F166)"]}
 for _row in COMPONENTS:
     if _row["repo"] in OVH:
         _row["commit_sha"], _note = OVH[_row["repo"]]
@@ -530,6 +530,8 @@ for _row in COMPONENTS:
         _row["last_verified"] = "2026-12-25" if _row["repo"] in ("void.sys", "void.os", "roughin", "voidforge") else "2026-12-24"
     if _row["repo"] == "blux10k":
         _row["known_blockers"] = [b for b in _row["known_blockers"] if "F124" not in b]
+    if _row["repo"] in ("voidforge", "termux-background"):  # rebuilt and tested on the new workstation
+        _row["last_verified"] = "2026-12-29"
     _row["known_blockers"] = _row["known_blockers"] + OVH_BLOCKERS.get(_row["repo"], [])
 
 def render_md(rows):

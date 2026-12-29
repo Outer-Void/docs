@@ -1,15 +1,15 @@
 {
  "format": "outer-void-findings-current v1",
- "as_of": "2026-12-25",
+ "as_of": "2026-12-29",
  "sources": {
   "frozen": "reassessment/open-findings.json (2026-10-27, unchanged)",
   "dispositions": "ecosystem/findings-dispositions.json"
  },
  "counts": {
   "frozen_open": 57,
-  "new": 89,
+  "new": 90,
   "by_status": {
-   "PARTIAL": 13,
+   "PARTIAL": 14,
    "RESOLVED_VERIFIED": 94,
    "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
@@ -20,7 +20,7 @@
    "Critical": 2,
    "High": 13,
    "Medium": 20,
-   "Low": 15,
+   "Low": 16,
    "Info": 2
   }
  },
@@ -3060,6 +3060,26 @@
     "Owner added a Redirect Rule and turned off Email Address Obfuscation (2026-12-26). Checked 2026-12-26T14:17Z: www root 301 to https://theresolverbot.net/; www /features/, /docs/, /changelog/, /how-to/?x=1 still 200 (rule covers the root only); apex page now byte-identical to theresolver.pages.dev"
    ],
    "next_action": "Owner widens the rule to every path (wildcard https://www.theresolverbot.net/* -> https://theresolverbot.net/${1}, or hostname-only filter with a dynamic path target), then the dead _redirects line and its file-only test are replaced"
+  },
+  {
+   "id": "F166",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-29",
+   "repo": "voidforge",
+   "severity": "Low",
+   "source": "local run of VoidForge's CI steps",
+   "issue": "The CI licence gate (tools/license_report.py) fails on main: the release SBOM lists the first-party module dev.voidforge:integration (added in Stage 22), but the gate's first-party list names only app and core. Hosted CI does not run (D-01), so the failure was not visible.",
+   "status": "PARTIAL",
+   "owner": "repo:voidforge",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "voidforge 71e415f (2026-12-29): 61 components, 1 license failure (dev.voidforge:integration)",
+    "Branch license-gate-integration 638c693, PR Outer-Void/voidforge#2 (2026-12-29): 61 components, 0 failures; the extended test fails on the old list; 28 tool tests OK"
+   ],
+   "next_action": "Owner reviews and merges PR #2"
   }
  ]
 }

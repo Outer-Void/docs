@@ -128,7 +128,7 @@ and what it unblocks.
 2. **Missing:** a complete Gradle cache for VoidForge's build: offline resolution lacks junit and Kotlin build-tools artifacts; online resolution fetches POM and `.module` files that `gradle/verification-metadata.xml` does not list.
 3. **Why not here:** adding checksums of newly downloaded artifacts is trust-on-first-use in a protected repository's security policy; that is your decision, and I will not weaken verification.
 4. **Done:** diagnosed (8 artifacts "checksums are missing", none mismatched); OV-59 evidence on `671349e` stands.
-5. **Your steps:** either approve regenerating verification metadata on a branch (`./gradlew --write-verification-metadata sha256 help` reviewed as a PR), or build VoidForge on a machine whose cache already holds the verified artifacts.
+5. **Your steps:** none for the build. Done 2026-12-29 (ledger increment 26): it passes on the rebuilt workstation with strict verification and the existing checksums; regeneration added none. Separate: review PR Outer-Void/voidforge#2 (F166, licence gate).
 6. **Expected:** `./gradlew :core:test :app:assembleDebug` passes with verification on.
 7. **Verify:** test report and APK SHA-256.
 8. **Unblocks:** a current VoidForge APK and test run for qualification.
@@ -264,4 +264,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed; the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged.
+committed and pushed; the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged; PR #2 (F166) awaits your review.
