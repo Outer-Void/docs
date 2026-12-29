@@ -518,11 +518,10 @@ OVH = {
     "axiom": ("57d5e63", "overhaul 2026-12: `ax doctor` reports a blux10k that cannot start instead of a traceback (F148); 15 + 14 passed"),
     "void.sys": ("75040f3", "overhaul 2026-12: duplicate source names no longer shadow distinct art (F149); 455 original function glyphs, 352 distinct images for 578 drawables (F150); generic list derived from the artwork, now empty, so no mapping is routed to a fallback (F152); tools unittest OK"),
     "void.os": ("f953e7f", "overhaul 2026-12: VOID.SYS bundle at void.sys 75040f3 and Shooter core at void.game 48d6e0e; launcher selects the new artwork (F152) and the release build keeps it (F161); Phase 5 fixes F153-F155; locked-screen exit F162; clock and polling F163; components check OK; testDebugUnitTest 111 passed; lintDebug 0 errors; assembleDebug, assembleRelease (unsigned) and bundleRelease; 16 KB alignment passes on 4 ABIs; notices ok"),
-    "voidforge": ("71e415f", "overhaul 2026-12: F148 integration client merged (PR #1): structured socket, permission and malformed-reply failures; unittest discover tools 28 OK. 2026-12-29 at 71e415f: full CI Gradle task list passes with strict dependency verification; core 96, integration 13, lint 0 errors; licence gate fails on main (F166, fix in PR #2)"),
+    "voidforge": ("c8566c0", "overhaul 2026-12: F148 integration client merged (PR #1): structured socket, permission and malformed-reply failures; unittest discover tools 28 OK. 2026-12-29 at 71e415f: full CI Gradle task list passes with strict dependency verification; core 96, integration 13, lint 0 errors; licence gate fixed (F166, PR #2 merged as c8566c0): 0 failures"),
     "void.game": ("48d6e0e", "overhaul 2026-12: graphics overhaul (shaded ships, projectiles, explosions, shield, backdrop, menus) and F151; rendering only; :core:test passes incl. 5 frame-capture tests (vertex budget); :android:assembleDebug passes"),
 }
-OVH_BLOCKERS = {"void.os": ["On-device icon selection, Shooter look and Phase 5 device items not observed: OV-65 checklist with the 2026-12-25 APKs", "F156 large-screen visual check (BLOCKED_LOCAL_ENVIRONMENT: no large-screen emulator here)"],
-                "voidforge": ["CI licence gate fails on main until PR #2 is merged (F166)"]}
+OVH_BLOCKERS = {"void.os": ["On-device icon selection, Shooter look and Phase 5 device items not observed: OV-65 checklist with the 2026-12-25 APKs", "F156 large-screen visual check (BLOCKED_LOCAL_ENVIRONMENT: no large-screen emulator here)"]}
 for _row in COMPONENTS:
     if _row["repo"] in OVH:
         _row["commit_sha"], _note = OVH[_row["repo"]]

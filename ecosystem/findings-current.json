@@ -9,8 +9,8 @@
   "frozen_open": 57,
   "new": 90,
   "by_status": {
-   "PARTIAL": 14,
-   "RESOLVED_VERIFIED": 94,
+   "PARTIAL": 13,
+   "RESOLVED_VERIFIED": 95,
    "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
    "BLOCKED_LOCAL_ENVIRONMENT": 3,
@@ -20,7 +20,7 @@
    "Critical": 2,
    "High": 13,
    "Medium": 20,
-   "Low": 16,
+   "Low": 15,
    "Info": 2
   }
  },
@@ -3070,16 +3070,17 @@
    "severity": "Low",
    "source": "local run of VoidForge's CI steps",
    "issue": "The CI licence gate (tools/license_report.py) fails on main: the release SBOM lists the first-party module dev.voidforge:integration (added in Stage 22), but the gate's first-party list names only app and core. Hosted CI does not run (D-01), so the failure was not visible.",
-   "status": "PARTIAL",
+   "status": "RESOLVED_VERIFIED",
    "owner": "repo:voidforge",
    "priority": "P2",
    "stage": "overhaul-2026-12",
    "decision": null,
    "evidence": [
     "voidforge 71e415f (2026-12-29): 61 components, 1 license failure (dev.voidforge:integration)",
-    "Branch license-gate-integration 638c693, PR Outer-Void/voidforge#2 (2026-12-29): 61 components, 0 failures; the extended test fails on the old list; 28 tool tests OK"
+    "Branch license-gate-integration 638c693, PR Outer-Void/voidforge#2 (2026-12-29): 61 components, 0 failures; the extended test fails on the old list; 28 tool tests OK",
+    "PR #2 merged at the owner's instruction 2026-12-29 (merge commit c8566c0); on main: 61 components, 0 failures; 28 tool tests OK"
    ],
-   "next_action": "Owner reviews and merges PR #2"
+   "next_action": "None"
   }
  ]
 }
