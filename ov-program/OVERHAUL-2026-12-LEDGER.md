@@ -44,3 +44,22 @@ to main), no force-push, no release publication, no live payments, no external p
 | 19 | Resolver website deploy check (2026-12-25) | F160 RESOLVED_VERIFIED: Cloudflare Pages deployed `6ce555d`; theresolverbot.net still 530 / error 1033 (F54, tunnel routing, pre-existing since 2026-11); GitHub `ci` startup_failure is D-01 | theresolver `6ce555d` | Pages check run success; pages.dev 200 and equal to the preview |
 | 20 | Resolver custom domain (owner fix, 2026-12-26) | F54 RESOLVED_VERIFIED: apex and www 200 with security headers; F165 opened: www does not 301 (Pages ignores domain-level `_redirects`) | none | curl from outside 2026-12-26T03:28Z |
 | 21 | Resolver www redirect (owner rule, 2026-12-26) | F165 PARTIAL: root 301s, deeper paths 200; obfuscation off (apex equals the build) | none | curl from outside 2026-12-26T14:17Z |
+| 22 | Workstation recovery and AXIOM release revalidation (2026-12-29) | environment rebuilt after the interrupted Termux backup; no repository work lost; void.os release checklist and AGENTS.md corrected, tracked `.pyc` removed; Resolver website NOT yet revalidated (`npm ci` cache failures under PRoot); see "Workstation" below | void.os `9d88eee`; docs this commit | 12 checkpoints equal GitHub; AXIOM 111 passed, lintDebug 0 errors, instrumented APK built (not run); release APK and AAB (unsigned): 547 of 547 mapped icons in both, notices ok, 16 KB ZIP and ELF ok on 4 ABIs; Resolver 184 passed, compile, smoke and proof mode ok; components, contracts and integration matrix ok; OV-65 APK hashes equal the report; F127 still NXDOMAIN; F165 unchanged (root 301, `/x` 404) |
+
+## Workstation (rebuilt 2026-12-29)
+
+What a new session needs to build here; nothing below is stored in a repository.
+
+- Android SDK `~/android-sdk` (platform 36, Build Tools 36.0.0). Its native tools (`aapt2`, `adb`, `zipalign`) are x86-64 and do not
+  run on this ARM64 host. Use the Termux ones in `/data/data/com.termux/files/usr/bin`; `~/.gradle/gradle.properties` sets
+  `android.aapt2FromMavenOverride` to the Termux `aapt2`. The SDK `apksigner` (a jar) works.
+- Git uses the `gh` login (`gh auth setup-git`). Without it, private repositories fail with "could not read Username".
+- Virtual environments: `resolver/.venv` (requirements.txt) and `blux/.venv` (`blux_sdk`, needed by `docs/tools/check_contracts.py`).
+- Memory is the limit (5.3 GB, swap fills): run one Gradle build at a time with `--max-workers=2`, nothing heavy beside it, and
+  `./gradlew --stop` afterwards. AXIOM with an empty cache took 21 min, the release APK and AAB 7.5 min.
+- BLUX10K: `doctor` healthy; strict `verify` fails because five live dotfiles are not linked. Left as they are (owner's files).
+- Not revalidated on this workstation: VOID.SYS, Shooter, Termux Background and VoidForge builds, the Resolver website build,
+  Roughin, Vigyl and the BLUX matrix. Their recorded evidence stands because their commits are unchanged.
+
+Release metadata still open for AXIOM: `versionName` is `2.0.0-dev` in release builds and the checklist targets v1.0; the owner
+sets the release version. `PRODUCT_SIGNATURE_PUBLIC_KEYS` is empty, so a release build stays locked (D-04, D-11, F1).
