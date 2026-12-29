@@ -45,6 +45,7 @@ to main), no force-push, no release publication, no live payments, no external p
 | 20 | Resolver custom domain (owner fix, 2026-12-26) | F54 RESOLVED_VERIFIED: apex and www 200 with security headers; F165 opened: www does not 301 (Pages ignores domain-level `_redirects`) | none | curl from outside 2026-12-26T03:28Z |
 | 21 | Resolver www redirect (owner rule, 2026-12-26) | F165 PARTIAL: root 301s, deeper paths 200; obfuscation off (apex equals the build) | none | curl from outside 2026-12-26T14:17Z |
 | 22 | Workstation recovery and AXIOM release revalidation (2026-12-29) | environment rebuilt after the interrupted Termux backup; no repository work lost; void.os release checklist and AGENTS.md corrected, tracked `.pyc` removed; Resolver website NOT yet revalidated (`npm ci` cache failures under PRoot); see "Workstation" below | void.os `9d88eee`; docs this commit | 12 checkpoints equal GitHub; AXIOM 111 passed, lintDebug 0 errors, instrumented APK built (not run); release APK and AAB (unsigned): 547 of 547 mapped icons in both, notices ok, 16 KB ZIP and ELF ok on 4 ABIs; Resolver 184 passed, compile, smoke and proof mode ok; components, contracts and integration matrix ok; OV-65 APK hashes equal the report; F127 still NXDOMAIN; F165 unchanged (root 301, `/x` 404) |
+| 23 | Resolver website revalidated (2026-12-29) | `npm ci` failures traced to PRoot's emulated hard links racing in npm's cache; local copy-based preload, no repository change | none (theresolver stays `6ce555d`) | hard-link test 12 of 300 fail, 0 of 300 with the preload; `npm ci` 348 packages; build passes; 9 of 9 tests; eslint 0 errors, 3 warnings; `npm audit --omit=dev` 0 |
 
 ## Workstation (rebuilt 2026-12-29)
 
@@ -57,8 +58,11 @@ What a new session needs to build here; nothing below is stored in a repository.
 - Virtual environments: `resolver/.venv` (requirements.txt) and `blux/.venv` (`blux_sdk`, needed by `docs/tools/check_contracts.py`).
 - Memory is the limit (5.3 GB, swap fills): run one Gradle build at a time with `--max-workers=2`, nothing heavy beside it, and
   `./gradlew --stop` afterwards. AXIOM with an empty cache took 21 min, the release APK and AAB 7.5 min.
+- `npm ci` under PRoot: `NODE_OPTIONS=--require=$HOME/.config/outer-void/npm-proot-link.cjs npm ci`. The file replaces
+  `fs.promises.link` with `copyFile(src, dest, COPYFILE_EXCL)`; npm still checks every integrity hash. Without it the cache
+  fails with ENOENT on rename and "seems to be corrupted" warnings.
 - BLUX10K: `doctor` healthy; strict `verify` fails because five live dotfiles are not linked. Left as they are (owner's files).
-- Not revalidated on this workstation: VOID.SYS, Shooter, Termux Background and VoidForge builds, the Resolver website build,
+- Not revalidated on this workstation: VOID.SYS, Shooter, Termux Background and VoidForge builds,
   Roughin, Vigyl and the BLUX matrix. Their recorded evidence stands because their commits are unchanged.
 
 Release metadata still open for AXIOM: `versionName` is `2.0.0-dev` in release builds and the checklist targets v1.0; the owner
