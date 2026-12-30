@@ -7,10 +7,10 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 98,
+  "new": 100,
   "by_status": {
-   "PARTIAL": 18,
-   "RESOLVED_VERIFIED": 97,
+   "PARTIAL": 19,
+   "RESOLVED_VERIFIED": 98,
    "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
    "BLOCKED_LOCAL_ENVIRONMENT": 3,
@@ -18,7 +18,7 @@
   },
   "unresolved_by_severity": {
    "Critical": 2,
-   "High": 17,
+   "High": 18,
    "Medium": 22,
    "Low": 15,
    "Info": 2
@@ -3243,6 +3243,47 @@
     "2026-12-30: void.sys 690b94a docs/provenance.md lists them and how to exchange one"
    ],
    "next_action": "Owner decides on trademark risk before a paid release"
+  },
+  {
+   "id": "F175",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "void.os",
+   "severity": "High",
+   "source": "owner feedback 2026-12-30",
+   "issue": "AXIOM announced functions as Planned (26 Feed modules and six launcher functions), and Feed entries were shortcuts instead of widgets.",
+   "status": "PARTIAL",
+   "owner": "repo:void-os",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: void.os 4a61ea0: the Feed is a page of widgets and all 26 modules are built; weather, GitHub and news parsers read real saved answers",
+    "2026-12-30: void.os 13c8647: dock choices, icon packs, pinned shortcuts, surface opacity and picture blur, landscape and tablet layout, dragging in folders; blur behind single surfaces is Unsupported",
+    "2026-12-30: 231 JVM tests; lint 0 errors, 52 warnings; debug and release build; instrumented tests compiled, not run. No icon pack tried"
+   ],
+   "next_action": "Owner checks the Feed widgets, dock, icon packs, shortcuts, landscape, opacity and folder items of void.os docs/device-testing.md on a phone"
+  },
+  {
+   "id": "F176",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "void.os",
+   "severity": "Medium",
+   "source": "owner feedback 2026-12-30",
+   "issue": "Swipes between Home, Feed and the app drawer stuck instead of following the finger.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:void-os",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: void.os 3dee1b6: Home, Feed and drawer follow the finger",
+    "2026-12-30: owner report from a phone: \"gestures feel smooth now\""
+   ],
+   "next_action": "The report does not name the shade swipes (left notifications, right quick settings) or closing the drawer from its top; they stay in docs/device-testing.md"
   }
  ]
 }
