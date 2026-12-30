@@ -7,18 +7,18 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 100,
+  "new": 101,
   "by_status": {
    "PARTIAL": 19,
    "RESOLVED_VERIFIED": 98,
    "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
    "BLOCKED_LOCAL_ENVIRONMENT": 3,
-   "OPEN": 8
+   "OPEN": 9
   },
   "unresolved_by_severity": {
    "Critical": 2,
-   "High": 18,
+   "High": 19,
    "Medium": 22,
    "Low": 15,
    "Info": 2
@@ -3181,7 +3181,8 @@
     "2026-12-30: void.os e70d8d7: same bundle; the debug APKs of both apps contain the same 2,606 WebP files and the same icon map, compared by SHA-256; 131 JVM tests, lint 0 errors, release APK keeps every icon",
     "2026-12-30: owner report: both apps install and show the 2.2.0-dev icons on the phone",
     "2026-12-30: void.sys 1d1c14f (2.3.0-dev) and void.os d825145: event horizon artwork, same icons and mappings; 18 tool tests; not seen on a device",
-    "2026-12-30: void.sys 690b94a (2.4.0-dev), void.os 12ee03f: 2,649 icons, 3,835 packages, 8,090 verified activities; 518 apps with a symbol of their own; duplicates 0; not seen on a device"
+    "2026-12-30: void.sys 690b94a (2.4.0-dev), void.os 12ee03f: 2,649 icons, 3,835 packages, 8,090 verified activities; 518 apps with a symbol of their own; duplicates 0; not seen on a device",
+    "2026-12-30: void.sys c999e327: 13,161 packages, 4,106 icons; 9,326 packages share symbol pictures; not seen on a device"
    ],
    "next_action": "Owner checks the 2.4.0-dev artwork, and the standalone pack in another launcher"
   },
@@ -3261,7 +3262,8 @@
    "evidence": [
     "2026-12-30: void.os 4a61ea0: the Feed is a page of widgets and all 26 modules are built; weather, GitHub and news parsers read real saved answers",
     "2026-12-30: void.os 13c8647: dock choices, icon packs, pinned shortcuts, surface opacity and picture blur, landscape and tablet layout, dragging in folders; blur behind single surfaces is Unsupported",
-    "2026-12-30: 231 JVM tests; lint 0 errors, 52 warnings; debug and release build; instrumented tests compiled, not run. No icon pack tried"
+    "2026-12-30: 231 JVM tests; lint 0 errors, 52 warnings; debug and release build; instrumented tests compiled, not run. No icon pack tried",
+    "2026-12-30: void.os 06281e4 (branch workspace): search, profiles, backup, weather warnings, wallpapers and clock added; 288 JVM tests; not checked on a device"
    ],
    "next_action": "Owner checks the Feed widgets, dock, icon packs, shortcuts, landscape, opacity and folder items of void.os docs/device-testing.md on a phone"
   },
@@ -3284,6 +3286,26 @@
     "2026-12-30: owner report from a phone: \"gestures feel smooth now\""
    ],
    "next_action": "The report does not name the shade swipes (left notifications, right quick settings) or closing the drawer from its top; they stay in docs/device-testing.md"
+  },
+  {
+   "id": "F177",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "void.os",
+   "severity": "High",
+   "source": "Google Play policy review 2026-12-30",
+   "issue": "From 2027-01-27 Google Play restricts READ_CONTACTS to apps that need all contacts for their core function. AXIOM's Contacts widget and search use it, when allowed by the person.",
+   "status": "OPEN",
+   "owner": "human:justadudeinspace",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: https://support.google.com/googleplay/android-developer/answer/9888170",
+    "2026-12-30: void.os docs/release/play-store.md"
+   ],
+   "next_action": "Owner decides before a Play release: declare contacts as core, or let people be picked one by one with Android's Contact Picker"
   }
  ]
 }
