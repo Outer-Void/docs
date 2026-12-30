@@ -69,8 +69,8 @@ evidence is outstanding (item 1).
 
 ## B. Findings register
 
-`ecosystem/findings-current.json` (generated, checked): 57 frozen-open plus 89 new findings. Unresolved by
-severity: Critical 2, High 13, Medium 20, Low 15, Info 2 (after F148, F160 and F54 closed and F165 opened). Each entry carries severity, owner, disposition and
+`ecosystem/findings-current.json` (generated, checked): 57 frozen-open plus 94 new findings. Unresolved by
+severity: Critical 2, High 15, Medium 20, Low 15, Info 2 (2026-12-30, after F167-F170; F169 and F170 stay open until a device run). Each entry carries severity, owner, disposition and
 next action. The two unresolved Critical items both wait on owner actions: F1 (AXIOM paid-app entitlement and Play Integrity are stubs that fail closed; owner item 5) and F49 (no hosted CI has run organization-wide; billing lock D-01, owner item 6).
 
 ## C. Product readiness matrix
@@ -264,4 +264,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed; the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged; PR #2 (F166) is merged.
+committed and pushed, except the GPLv3 Termux patch `termux-app-background`, which has no GitHub repository yet; the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged; PR #2 (F166) is merged.
