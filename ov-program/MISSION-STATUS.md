@@ -10,7 +10,7 @@ BLOCKED BY EXTERNAL DEPENDENCY · REQUIRES OWNER ACTION · NOT IMPLEMENTED
 
 | Product | Version | State | What stands between it and a release |
 |---|---|---|---|
-| AXIOM Launcher, $4.99 | 2.0.0-dev (29), `workspace` `06281e4` | **Not ready** | A release build stays locked until the owner decides how a purchase is checked; signing; device tests; contacts rule of January 27, 2027 (F177); weather server for wide use |
+| AXIOM Launcher, $4.99 | 2.0.0-dev (29), `06281e4` | **Not ready** | A release build stays locked until the owner decides how a purchase is checked; signing; device tests; contacts rule of January 27, 2027 (F177); weather server for wide use |
 | VOID.SYS, $1.99 | 2.5.0-dev (25), `c999e327` | **Close** | Test in one launcher, trademark decision (F174), signing, store account |
 | AXIOM Shooter, $1.99 | 2.2.0-dev (22), `669e076` | **Not ready** | Playthroughs on phones; the same purchase decision; signing |
 | BLUX | main `b4e8c3f` | **Research** | No BLUX language model exists. One narrow classifier was trained through the control plane |
@@ -80,7 +80,7 @@ BLOCKED BY EXTERNAL DEPENDENCY · REQUIRES OWNER ACTION · NOT IMPLEMENTED
 
 ## What the owner has to do
 
-1. Install the test builds from `/sdcard/OV-2026-12-30` and go through "Version 29" in AXIOM's `docs/device-testing.md`. Play the Shooter once.
+1. The three test builds are installed and their icons show (owner, 2026-12-30). Still open: go through "Version 29" in AXIOM's `docs/device-testing.md`. Play the Shooter once.
 2. Decide how AXIOM and the Shooter check a purchase: rely on Google Play for a paid app (simple), or its licensing check as well.
 3. Decide on nine trademarks in the icon set (F174) and on the contacts widget (F177).
 4. Clear the billing lock on GitHub so that checks run again.

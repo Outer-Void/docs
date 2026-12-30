@@ -2285,9 +2285,10 @@
     "2026-12-30: owner report: both apps install and show the 2.2.0-dev icons on the phone",
     "2026-12-30: void.sys 1d1c14f (2.3.0-dev) and void.os d825145: event horizon artwork, same icons and mappings; 18 tool tests; not seen on a device",
     "2026-12-30: void.sys 690b94a (2.4.0-dev), void.os 12ee03f: 2,649 icons, 3,835 packages, 8,090 verified activities; 518 apps with a symbol of their own; duplicates 0; not seen on a device",
-    "2026-12-30: void.sys c999e327: 13,161 packages, 4,106 icons; 9,326 packages share symbol pictures; not seen on a device"
+    "2026-12-30: void.sys c999e327: 13,161 packages, 4,106 icons; 9,326 packages share symbol pictures; not seen on a device",
+    "2026-12-30: owner report from a phone: \"installed all three, icons show\" (AXIOM 29, VOID.SYS 2.5.0-dev, Shooter 2.2.0-dev)"
    ],
-   "next_action": "Owner checks the 2.4.0-dev artwork, and the standalone pack in another launcher"
+   "next_action": "Owner checks the standalone pack in another launcher"
   },
   {
    "id": "F172",
@@ -2301,7 +2302,8 @@
    "priority": "P2",
    "stage": "overhaul-2026-12",
    "evidence": [
-    "2026-12-30: void.os d825145: VOID.SYS and AXIOM artwork is drawn from the 192 px source without a second frame; icon scale and shape settings still apply; System Icons keep the tile; 133 JVM tests"
+    "2026-12-30: void.os d825145: VOID.SYS and AXIOM artwork is drawn from the 192 px source without a second frame; icon scale and shape settings still apply; System Icons keep the tile; 133 JVM tests",
+    "2026-12-30: owner report from a phone: \"installed all three, icons show\" (AXIOM 29, VOID.SYS 2.5.0-dev, Shooter 2.2.0-dev)"
    ],
    "next_action": "Owner checks icon size, sharpness and scrolling on a phone"
   },
@@ -2354,7 +2356,9 @@
     "2026-12-30: void.os 4a61ea0: the Feed is a page of widgets and all 26 modules are built; weather, GitHub and news parsers read real saved answers",
     "2026-12-30: void.os 13c8647: dock choices, icon packs, pinned shortcuts, surface opacity and picture blur, landscape and tablet layout, dragging in folders; blur behind single surfaces is Unsupported",
     "2026-12-30: 231 JVM tests; lint 0 errors, 52 warnings; debug and release build; instrumented tests compiled, not run. No icon pack tried",
-    "2026-12-30: void.os 06281e4 (branch workspace): search, profiles, backup, weather warnings, wallpapers and clock added; 288 JVM tests; not checked on a device"
+    "2026-12-30: void.os 06281e4 (branch workspace): search, profiles, backup, weather warnings, wallpapers and clock added; 288 JVM tests; not checked on a device",
+    "2026-12-30: owner report from a phone: \"installed all three, icons show\" (AXIOM 29, VOID.SYS 2.5.0-dev, Shooter 2.2.0-dev)",
+    "2026-12-30: branch workspace fast-forwarded to main at 06281e4 on the owner's word"
    ],
    "next_action": "Owner checks the Feed widgets, dock, icon packs, shortcuts, landscape, opacity and folder items of void.os docs/device-testing.md on a phone"
   },
