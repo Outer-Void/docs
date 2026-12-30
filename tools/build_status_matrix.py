@@ -533,20 +533,23 @@ for _row in COMPONENTS:
         _row["last_verified"] = "2026-12-29"
     _row["known_blockers"] = _row["known_blockers"] + OVH_BLOCKERS.get(_row["repo"], [])
 
-# Owner directive 2026-12-30 (ledger increments 28-30).
+# Owner directive 2026-12-30 (ledger increments 28-32).
 OD = {
     "roughin": ("aaa27ee", "2026-12-30: alembic command fixed (F167); 114 passed, 3 PostgreSQL tests skipped; Vitest 12"),
     "vigyl": ("93a5744", "2026-12-30: concurrent reminder, sweep and recurrence tests pass on PostgreSQL 17; 108 passed on SQLite; Vitest 40"),
     "blux": ("298ca73", "2026-12-30: matrix 672 passed, 19 skipped (F168 test download refreshed)"),
-    "void.os": ("89d84e9", "2026-12-30: Home workspace and system wallpaper (F169); 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run"),
+    "void.sys": ("f34781b", "2026-12-30: 2,605 cockpit icons for 3,362 packages, known launch components, icon browser (F171); 18 tool tests; lint 0 errors; debug and release build"),
+    "void.os": ("e70d8d7", "2026-12-30: Home workspace and system wallpaper (F169, 89d84e9); 2,605-icon pack identical to the standalone one (F171); 131 JVM tests; lint 0 errors, 33 warnings; debug and release build (release 53.8 MB, unsigned); 2,605 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run"),
     "termux-background": ("289f200", "2026-12-30: native renderer support (F170); 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean"),
 }
 OD_DROP = {
     "void.os": ("No crash-loop guard", "Entitlement, Play Integrity and product-signature"),
     "termux-background": ("Four untriaged user issues",),
+    "void.sys": ("2,903 asset variants pending",),
 }
 OD_ADD = {
-    "void.os": ["Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)", "Workspace, wallpaper and favorites migration not seen on a device (F169)"],
+    "void.os": ["Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)", "Workspace, wallpaper and favorites migration not fully checked on a device (F169)", "New icon set not seen on a device (F171)"],
+    "void.sys": ["New icon set and the pack in other launchers not seen on a device (F171)"],
     "termux-background": ["Native renderer patch (private repository termux-app-background) has not run on a device (F170)"],
 }
 for _row in COMPONENTS:

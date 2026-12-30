@@ -54,12 +54,13 @@ to main), no force-push, no release publication, no live payments, no external p
 | 29 | AXIOM Home workspace and wallpaper (owner directive, 2026-12-30) | F169 PARTIAL: implemented and tested here, not on a device. Favorites keep their cells; the Favorites Count setting is gone | void.os `89d84e9` | 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run |
 | 30 | Termux Background native renderer (owner directive, 2026-12-30) | F170 PARTIAL. Official Termux has no extension point, so a three-file GPLv3 patch draws the image; Monet stays optional | termux-background `289f200`; termux-app-background `78662c1` (private repository, created 2026-12-30 at the owner's instruction; branch `native-background`) | 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean; patched Termux builds, 6 unit tests pass; against the official arm64 APK only the TerminalBackground classes are added, with the same certificate and permissions; never run on a device |
 | 31 | First phone result for AXIOM Home (2026-12-30) | F169 stays PARTIAL: basic wallpaper and drag confirmed; the other device checks and the instrumented tests are open | void.os `89d84e9` (no code change) | Owner report: the debug APK installs, Home shows the wallpaper, dragging works. All six test APKs are in `/sdcard/OV-2026-12-30` and match `SHA256SUMS` |
+| 32 | Cockpit icon set for VOID.SYS and AXIOM (owner request, 2026-12-30) | F171 PARTIAL: 578 icons -> 2,605, one shared set, real launch components, icon browser in the standalone app; not seen on a device | void.sys `f34781b`; void.os `e70d8d7` | VOID.SYS: 18 tool tests, unit tests, lint 0 errors, debug and release build (release 17.1 MB). AXIOM: 131 JVM tests, 17 tool tests, lint 0 errors, 33 warnings, debug and release build (release 53.8 MB, unsigned), 2,605 of 2,605 icons, notices and 16 KB checks pass; instrumented tests compiled, not run. Icons and map identical in both debug APKs. APKs 1 and 4 in `/sdcard/OV-2026-12-30` replaced |
 
 ## Incomplete, to come back to (skipped by the owner 2026-12-29)
 
 | Item | State | Needs |
 |---|---|---|
-| OV-65 phone testing | INCOMPLETE. The OV-65 AXIOM APK predates the workspace; test a build of `89d84e9` instead | owner, phone |
+| OV-65 phone testing | INCOMPLETE. The OV-65 AXIOM APK predates the workspace; test a build of `e70d8d7` instead | owner, phone |
 | GitHub billing (D-01) and branch protection | INCOMPLETE | owner, GitHub |
 | Resolver website www redirect (F165) | INCOMPLETE: root redirects, deeper paths do not | owner, Cloudflare |
 
@@ -74,6 +75,8 @@ What a new session needs to build here; nothing below is stored in a repository.
 - Virtual environments: `resolver/.venv` (requirements.txt) and `blux/.venv` (`blux_sdk`, needed by `docs/tools/check_contracts.py`).
 - Memory is the limit (5.3 GB, swap fills): run one Gradle build at a time with `--max-workers=2`, nothing heavy beside it, and
   `./gradlew --stop` afterwards. AXIOM with an empty cache took 21 min, the release APK and AAB 7.5 min.
+- After a bulk change to `res/`, delete `app/build/intermediates/merged_res` and `app/build/intermediates/incremental/debug` (and
+  `release`). Gradle's incremental merge of 5,500 changed files made no progress in 6 minutes; a full merge takes about 2.
 - `npm ci` under PRoot: `NODE_OPTIONS=--require=$HOME/.config/outer-void/npm-proot-link.cjs npm ci`. The file replaces
   `fs.promises.link` with `copyFile(src, dest, COPYFILE_EXCL)`; npm still checks every integrity hash. Without it the cache
   fails with ENOENT on rename and "seems to be corrupted" warnings.

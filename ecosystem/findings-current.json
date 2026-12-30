@@ -7,9 +7,9 @@
  },
  "counts": {
   "frozen_open": 57,
-  "new": 94,
+  "new": 95,
   "by_status": {
-   "PARTIAL": 15,
+   "PARTIAL": 16,
    "RESOLVED_VERIFIED": 97,
    "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
@@ -18,7 +18,7 @@
   },
   "unresolved_by_severity": {
    "Critical": 2,
-   "High": 15,
+   "High": 16,
    "Medium": 20,
    "Low": 15,
    "Info": 2
@@ -3161,6 +3161,26 @@
     "2026-12-30: Native renderer patch for termux-app v0.118.3, GPLv3, separate private repository Outer-Void/termux-app-background 78662c1: patched Termux builds, 6 unit tests pass; against the official arm64 APK only the TerminalBackground classes are added, with the same certificate and permissions; never run on a device"
    ],
    "next_action": "Run the native section of docs/DEVICE_RC_CHECKLIST.md on a phone"
+  },
+  {
+   "id": "F171",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "void.sys",
+   "severity": "High",
+   "source": "owner report 2026-12-30",
+   "issue": "The standalone VOID.SYS pack did not match AXIOM in use, although both held the same images. appfilter.xml guessed <package>.MainActivity, right for 102 of 589 entries, so other launchers left most apps unthemed while AXIOM matched by package. The standalone app showed text tiles instead of icons. The pack had 578 icons, some for packages that do not exist.",
+   "status": "PARTIAL",
+   "owner": "repo:void-sys",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: void.sys f34781b: 2,605 cockpit-instrument icons for 3,362 packages and 7,378 known launch components; searchable icon browser; 18 tool tests, unit tests, lint 0 errors; debug and release APK contain every icon",
+    "2026-12-30: void.os e70d8d7: same bundle; the debug APKs of both apps contain the same 2,606 WebP files and the same icon map, compared by SHA-256; 131 JVM tests, lint 0 errors, release APK keeps every icon"
+   ],
+   "next_action": "Owner checks both apps on a phone, including the standalone pack in another launcher"
   }
  ]
 }
