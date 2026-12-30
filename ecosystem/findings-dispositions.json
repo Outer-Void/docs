@@ -2281,9 +2281,27 @@
    "stage": "overhaul-2026-12",
    "evidence": [
     "2026-12-30: void.sys f34781b: 2,605 cockpit-instrument icons for 3,362 packages and 7,378 known launch components; searchable icon browser; 18 tool tests, unit tests, lint 0 errors; debug and release APK contain every icon",
-    "2026-12-30: void.os e70d8d7: same bundle; the debug APKs of both apps contain the same 2,606 WebP files and the same icon map, compared by SHA-256; 131 JVM tests, lint 0 errors, release APK keeps every icon"
+    "2026-12-30: void.os e70d8d7: same bundle; the debug APKs of both apps contain the same 2,606 WebP files and the same icon map, compared by SHA-256; 131 JVM tests, lint 0 errors, release APK keeps every icon",
+    "2026-12-30: owner report: both apps install and show the 2.2.0-dev icons on the phone",
+    "2026-12-30: void.sys 1d1c14f (2.3.0-dev) and void.os d825145: event horizon artwork, same icons and mappings; 18 tool tests; not seen on a device"
    ],
-   "next_action": "Owner checks both apps on a phone, including the standalone pack in another launcher"
+   "next_action": "Owner checks the 2.3.0-dev artwork, and the standalone pack in another launcher"
+  },
+  {
+   "id": "F172",
+   "repo": "void.os",
+   "severity": "Medium",
+   "found": "2026-12-30",
+   "source": "icon review 2026-12-30",
+   "issue": "AppIconCell rendered every icon to 96 px and drew it at 72% inside a second frame with decorative lines, so VOID.SYS icons looked small, soft and double-framed in AXIOM.",
+   "status": "PARTIAL",
+   "owner": "repo:void-os",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "2026-12-30: void.os d825145: VOID.SYS and AXIOM artwork is drawn from the 192 px source without a second frame; icon scale and shape settings still apply; System Icons keep the tile; 133 JVM tests"
+   ],
+   "next_action": "Owner checks icon size, sharpness and scrolling on a phone"
   }
  ]
 }
