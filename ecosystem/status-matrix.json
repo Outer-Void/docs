@@ -24,7 +24,7 @@
    "component": "BLUX (runtime, SDK, contracts, `blux` CLI)",
    "repo": "blux",
    "version": "outervoid-blux 0.4.0; blux-sdk 0.2.0; Contract v1 / Model API v1 / Hook System v1 = 1.0",
-   "commit_sha": "ceb6c10",
+   "commit_sha": "298ca73",
    "role": "Intelligence/runtime/integration platform: contracts, capability registry, Model API, routing, Hook System, direct `blux` CLI, training data pipeline, Gen 0 evaluation",
    "standalone_status": "IMPLEMENTED",
    "blux_status": "NOT_APPLICABLE",
@@ -46,8 +46,8 @@
     "One-shot commands act before learning a receipt is refused (F114, OV-61)",
     "Native models EXPERIMENTAL: no eligible corpus (F63, D-09), no evaluation custodian or compute budget (F61, D-15)"
    ],
-   "evidence": "make ci at ba160c3: 594 passed, 15 skipped; schema lock, ruff, strict mypy, wheel OK; Gen 0 baseline evals/reports/gen0 reproduces (--check) (Stages 34-36). Stage 43 at 83ded6f (agent receipts fix, F71): 597 passed, 15 skipped with the network disconnected; integration hard gates with every engine required 45 passed; from a clean clone without BLHermes 568 passed and the wheels build (ecosystem/release-candidate.md). Stage 44 DoD at 51134af (2026-10-27): unit+integration 597 passed (network off), hard gates 45 passed, ruff+mypy clean; DAT audit triaged Forward execution: dataset-program family catalogue, acquisition/evaluation policies, primary-source model shortlist and metadata/family/digest preflight added; 3 preflight tests PASS. No substantial corpus, training, independent evaluation result or promotion claimed.. OV-48 re-run at 8d989de (2026-11-04): training/dataset-program 3 passed; runtime unchanged since 51134af (Stage 44 evidence reused). OV-50: tool-layer fixes F89-F93; full suite 604 passed, 15 skipped at 4163637 (2026-11-07), engines installed so the integration hard gates ran; ruff and mypy clean on changed code; DAT gate pass. OV-51: SDK .blux loader hardening F98-F99; full suite 611 passed, 15 skipped with every BLUX_REQUIRE_*=1 (2026-11-07); integration hard gates 45 passed, 2 skipped (real-provider) at the final engine commits; ruff and mypy clean; DAT gate pass. OV-52: receipt durability F83-F85, refused receipts set aside F111, agent fails closed F112; full suite 620 passed, 15 skipped with every BLUX_REQUIRE_*=1 (2026-11-07); ruff and mypy clean; DAT gate pass. OV-53: training gates F115-F117, lint F94, router tests F119; full suite 648 passed, 15 skipped with every BLUX_REQUIRE_*=1 (2026-11-07); Gen 0 deterministic results match the Stage 35 baseline; ruff and mypy clean for the whole repository; DAT gate pass. OV-61: receipt-store preflight for external/destructive capabilities (F114, owner decision), single integration pin set integrations/targets.lock.json used by CI (F133); integration matrix from fresh clones with every BLUX_REQUIRE_* set; DAT gate pass. OV-62: every shell.exec command needs approval (F95, owner decision); file tools never follow a symlink swapped in after the check (F136); STORE_IO_ERROR retryable and torn tail tolerated by the preflight (F138); integration pins bumped; drills and fresh-clone matrix pass. overhaul 2026-12: VoidForge adapter failures structured (F148); Termux package bundles the pinned BluxGPT (F147); pins dat eff11ee, blux-gpt 11b83a4; fresh-clone matrix 672 passed, 19 skipped, 0 failed",
-   "last_verified": "2026-12-24"
+   "evidence": "make ci at ba160c3: 594 passed, 15 skipped; schema lock, ruff, strict mypy, wheel OK; Gen 0 baseline evals/reports/gen0 reproduces (--check) (Stages 34-36). Stage 43 at 83ded6f (agent receipts fix, F71): 597 passed, 15 skipped with the network disconnected; integration hard gates with every engine required 45 passed; from a clean clone without BLHermes 568 passed and the wheels build (ecosystem/release-candidate.md). Stage 44 DoD at 51134af (2026-10-27): unit+integration 597 passed (network off), hard gates 45 passed, ruff+mypy clean; DAT audit triaged Forward execution: dataset-program family catalogue, acquisition/evaluation policies, primary-source model shortlist and metadata/family/digest preflight added; 3 preflight tests PASS. No substantial corpus, training, independent evaluation result or promotion claimed.. OV-48 re-run at 8d989de (2026-11-04): training/dataset-program 3 passed; runtime unchanged since 51134af (Stage 44 evidence reused). OV-50: tool-layer fixes F89-F93; full suite 604 passed, 15 skipped at 4163637 (2026-11-07), engines installed so the integration hard gates ran; ruff and mypy clean on changed code; DAT gate pass. OV-51: SDK .blux loader hardening F98-F99; full suite 611 passed, 15 skipped with every BLUX_REQUIRE_*=1 (2026-11-07); integration hard gates 45 passed, 2 skipped (real-provider) at the final engine commits; ruff and mypy clean; DAT gate pass. OV-52: receipt durability F83-F85, refused receipts set aside F111, agent fails closed F112; full suite 620 passed, 15 skipped with every BLUX_REQUIRE_*=1 (2026-11-07); ruff and mypy clean; DAT gate pass. OV-53: training gates F115-F117, lint F94, router tests F119; full suite 648 passed, 15 skipped with every BLUX_REQUIRE_*=1 (2026-11-07); Gen 0 deterministic results match the Stage 35 baseline; ruff and mypy clean for the whole repository; DAT gate pass. OV-61: receipt-store preflight for external/destructive capabilities (F114, owner decision), single integration pin set integrations/targets.lock.json used by CI (F133); integration matrix from fresh clones with every BLUX_REQUIRE_* set; DAT gate pass. OV-62: every shell.exec command needs approval (F95, owner decision); file tools never follow a symlink swapped in after the check (F136); STORE_IO_ERROR retryable and torn tail tolerated by the preflight (F138); integration pins bumped; drills and fresh-clone matrix pass. overhaul 2026-12: VoidForge adapter failures structured (F148); Termux package bundles the pinned BluxGPT (F147); pins dat eff11ee, blux-gpt 11b83a4; fresh-clone matrix 672 passed, 19 skipped, 0 failed. 2026-12-30: matrix 672 passed, 19 skipped (F168 test download refreshed)",
+   "last_verified": "2026-12-30"
   },
   {
    "component": "AXIOM control plane (`ax`)",
@@ -334,7 +334,7 @@
    "component": "AXIOM Launcher",
    "repo": "void.os",
    "version": "2.0.0-dev",
-   "commit_sha": "f953e7f",
+   "commit_sha": "89d84e9",
    "role": "Paid Android launcher product (bundles VOID.SYS and hidden AXIOM Shooter)",
    "standalone_status": "IMPLEMENTED",
    "blux_status": "EXCLUDED",
@@ -347,17 +347,17 @@
    "release_status": "NOT_RELEASED",
    "known_blockers": [
     "Stage 24 hard gate NOT passed (docs/release/release-matrix.md)",
-    "Entitlement, Play Integrity and product-signature verification are TODO stubs (release paths fail closed)",
     "No device matrix run",
     "No release keystore / protected signing job (env-only signing exists)",
-    "No crash-loop guard",
     "Legal/asset notice review",
     "No device run of safe mode, backup/restore or sound (D-03)",
     "On-device icon selection, Shooter look and Phase 5 device items not observed: OV-65 checklist with the 2026-12-25 APKs",
-    "F156 large-screen visual check (BLOCKED_LOCAL_ENVIRONMENT: no large-screen emulator here)"
+    "F156 large-screen visual check (BLOCKED_LOCAL_ENVIRONMENT: no large-screen emulator here)",
+    "Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)",
+    "Workspace, wallpaper and favorites migration not seen on a device (F169)"
    ],
-   "evidence": "testDebugUnitTest 78 passed, assembleDebug OK, tool tests OK, components check with both upstreams OK, 16 KB native QA OK at 24b07cd (Stage 26). Stage 44 DoD at 24b07cd (2026-10-27): unit 78 passed, debug APK built (BLUX-free core); DAT audit triaged. Forward visibility reconciliation: owner reports private; anonymous API 404 on 2026-10-27; authenticated API unavailable.. OV-58: product signature v1 F1 (partial: Play licensing/Integrity still TODO), crash-loop guard F19, layout-only backup F20, Shooter core re-vendored with SFX; 93 unit tests; assembleDebug and assembleRelease OK (unsigned); 16 KB native check; components check vs both upstreams OK; DAT gate pass. OV-60: lsans-15 font notice (OFL-1.1, F32), tools/check_notices.py in CI; release APK rebuilt; components check OK; DAT gate pass. overhaul 2026-12: VOID.SYS bundle at void.sys 75040f3 and Shooter core at void.game 48d6e0e; launcher selects the new artwork (F152) and the release build keeps it (F161); Phase 5 fixes F153-F155; locked-screen exit F162; clock and polling F163; components check OK; testDebugUnitTest 111 passed; lintDebug 0 errors; assembleDebug, assembleRelease (unsigned) and bundleRelease; 16 KB alignment passes on 4 ABIs; notices ok",
-   "last_verified": "2026-12-25"
+   "evidence": "testDebugUnitTest 78 passed, assembleDebug OK, tool tests OK, components check with both upstreams OK, 16 KB native QA OK at 24b07cd (Stage 26). Stage 44 DoD at 24b07cd (2026-10-27): unit 78 passed, debug APK built (BLUX-free core); DAT audit triaged. Forward visibility reconciliation: owner reports private; anonymous API 404 on 2026-10-27; authenticated API unavailable.. OV-58: product signature v1 F1 (partial: Play licensing/Integrity still TODO), crash-loop guard F19, layout-only backup F20, Shooter core re-vendored with SFX; 93 unit tests; assembleDebug and assembleRelease OK (unsigned); 16 KB native check; components check vs both upstreams OK; DAT gate pass. OV-60: lsans-15 font notice (OFL-1.1, F32), tools/check_notices.py in CI; release APK rebuilt; components check OK; DAT gate pass. overhaul 2026-12: VOID.SYS bundle at void.sys 75040f3 and Shooter core at void.game 48d6e0e; launcher selects the new artwork (F152) and the release build keeps it (F161); Phase 5 fixes F153-F155; locked-screen exit F162; clock and polling F163; components check OK; testDebugUnitTest 111 passed; lintDebug 0 errors; assembleDebug, assembleRelease (unsigned) and bundleRelease; 16 KB alignment passes on 4 ABIs; notices ok. 2026-12-30: Home workspace and system wallpaper (F169); 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run",
+   "last_verified": "2026-12-30"
   },
   {
    "component": "VOID.SYS",
@@ -460,7 +460,7 @@
    "component": "Roughin",
    "repo": "roughin",
    "version": "1.1.0 (API); frontend 1.0.0",
-   "commit_sha": "2e22884",
+   "commit_sha": "aaa27ee",
    "role": "Standalone contractor SaaS (FastAPI + React PWA)",
    "standalone_status": "IMPLEMENTED",
    "blux_status": "PLANNED",
@@ -479,14 +479,14 @@
     "Build-time npm advisories through vite-plugin-pwa (F78)",
     "Password reset and email verification need an email provider (D-14)"
    ],
-   "evidence": "pytest: 91 passed at f3599d3 (SQLite; Stripe/R2 faked at the edge, real webhook signature verification); ruff clean; vite build OK (Stage 28). Stage 44 DoD at 97921fc (2026-10-27): backend 91 passed (BLUX disabled, network off); frontend npm audit 5 advisories, not exploitable as used (F36 open); DAT audit triaged. Forward visibility reconciliation: owner reports private; anonymous API 404 on 2026-10-27; authenticated API unavailable. Forward execution: frontend has 4 regression tests; Vite/React plugin/PWA tooling/React Router upgraded; build PASS and npm audit zero advisories. R2 client now initializes lazily with explicit credentials and fails before credential discovery when unconfigured; 2 regression tests added. Network error text preserves uncertainty about server commits. Resumed validation: backend 93 PASS (including two new R2 configuration regressions), backend ruff PASS; 938 existing datetime deprecation warnings remain.. OV-48 re-run at a4410a1 (2026-11-04): backend 93 passed; frontend 4 passed and built; npm audit 6 build-time advisories (F78). OV-55: backend 100 passed at 0a794ac and auth suite 23 at 61c4b47 (SQLite); full backend 100 passed again at 61c4b47 in the deep audit (SQLite, 2026-11-06); frontend 10 passed and built; npm audit --omit=dev 0; DAT gate pass. overhaul 2026-12: webhook reconciliation for delayed, out-of-order and concurrent Stripe deliveries (F142-F145, migration 0005); frontend advisories 13 -> 4 moderate build-time (F146); Phase 6: job deletion removes stored files (F157), amount bounds (F158), job page errors and labels (F159); backend 113 passed, Vitest 12",
-   "last_verified": "2026-12-25"
+   "evidence": "pytest: 91 passed at f3599d3 (SQLite; Stripe/R2 faked at the edge, real webhook signature verification); ruff clean; vite build OK (Stage 28). Stage 44 DoD at 97921fc (2026-10-27): backend 91 passed (BLUX disabled, network off); frontend npm audit 5 advisories, not exploitable as used (F36 open); DAT audit triaged. Forward visibility reconciliation: owner reports private; anonymous API 404 on 2026-10-27; authenticated API unavailable. Forward execution: frontend has 4 regression tests; Vite/React plugin/PWA tooling/React Router upgraded; build PASS and npm audit zero advisories. R2 client now initializes lazily with explicit credentials and fails before credential discovery when unconfigured; 2 regression tests added. Network error text preserves uncertainty about server commits. Resumed validation: backend 93 PASS (including two new R2 configuration regressions), backend ruff PASS; 938 existing datetime deprecation warnings remain.. OV-48 re-run at a4410a1 (2026-11-04): backend 93 passed; frontend 4 passed and built; npm audit 6 build-time advisories (F78). OV-55: backend 100 passed at 0a794ac and auth suite 23 at 61c4b47 (SQLite); full backend 100 passed again at 61c4b47 in the deep audit (SQLite, 2026-11-06); frontend 10 passed and built; npm audit --omit=dev 0; DAT gate pass. overhaul 2026-12: webhook reconciliation for delayed, out-of-order and concurrent Stripe deliveries (F142-F145, migration 0005); frontend advisories 13 -> 4 moderate build-time (F146); Phase 6: job deletion removes stored files (F157), amount bounds (F158), job page errors and labels (F159); backend 113 passed, Vitest 12. 2026-12-30: alembic command fixed (F167); 114 passed, 3 PostgreSQL tests skipped; Vitest 12",
+   "last_verified": "2026-12-30"
   },
   {
    "component": "Vigyl",
    "repo": "vigyl",
    "version": "API 0.2.0; frontend 0.1.0 (development preview)",
-   "commit_sha": "5637f3d",
+   "commit_sha": "93a5744",
    "role": "Standalone caregiving/accountability product; FastAPI backend and React development care workspace; server remains authoritative",
    "standalone_status": "IMPLEMENTED",
    "blux_status": "PLANNED",
@@ -505,15 +505,15 @@
     "Password reset and email verification need an email provider (D-14)",
     "Alerts are in-app only; receipts show seen or not seen, never delivered elsewhere (F44, D-06)"
    ],
-   "evidence": "pytest: 78 passed at a0816a4 (SQLite; role, access, privacy, task-history and failure-path suites); ruff clean; pip-audit clean (Stage 29). Stage 44 DoD at a0816a4 (2026-10-27): backend 78 passed (BLUX disabled, network off); DAT audit triaged. Forward visibility reconciliation: owner reports private; anonymous API 404 on 2026-10-27; authenticated API unavailable. Forward execution: React care workspace implements accounts, groups, invitations, task completion, independent verification, status, updates and timeline; frontend 8 tests and production build PASS; npm audit reports zero advisories (2026-10-27). Resumed validation: backend 78 PASS, backend ruff PASS.. OV-48 re-run at f7ce8f3 (2026-11-04): frontend 8 passed, built, npm audit clean; backend unchanged since a0816a4 (78 passed, 2026-10-27). OV-56: backend 108 passed at 875b006 (SQLite, 2026-11-06; backend unchanged since); frontend 40 passed and built; browser accessibility pass (headless Chromium, axe-core) 12 states 0 violations; npm audit 0; DAT gate pass",
-   "last_verified": "2026-11-06"
+   "evidence": "pytest: 78 passed at a0816a4 (SQLite; role, access, privacy, task-history and failure-path suites); ruff clean; pip-audit clean (Stage 29). Stage 44 DoD at a0816a4 (2026-10-27): backend 78 passed (BLUX disabled, network off); DAT audit triaged. Forward visibility reconciliation: owner reports private; anonymous API 404 on 2026-10-27; authenticated API unavailable. Forward execution: React care workspace implements accounts, groups, invitations, task completion, independent verification, status, updates and timeline; frontend 8 tests and production build PASS; npm audit reports zero advisories (2026-10-27). Resumed validation: backend 78 PASS, backend ruff PASS.. OV-48 re-run at f7ce8f3 (2026-11-04): frontend 8 passed, built, npm audit clean; backend unchanged since a0816a4 (78 passed, 2026-10-27). OV-56: backend 108 passed at 875b006 (SQLite, 2026-11-06; backend unchanged since); frontend 40 passed and built; browser accessibility pass (headless Chromium, axe-core) 12 states 0 violations; npm audit 0; DAT gate pass. 2026-12-30: concurrent reminder, sweep and recurrence tests pass on PostgreSQL 17; 108 passed on SQLite; Vitest 40",
+   "last_verified": "2026-12-30"
   },
   {
    "component": "Termux Background",
    "repo": "termux-background",
-   "version": "1.1.0",
-   "commit_sha": "49164f6",
-   "role": "Standalone Android companion + Termux CLI for Termux Monet wallpapers",
+   "version": "1.2.0",
+   "commit_sha": "289f200",
+   "role": "Standalone Android companion and Termux CLI for terminal background images; native renderer (separate GPLv3 Termux patch) or Termux Monet",
    "standalone_status": "IMPLEMENTED",
    "blux_status": "EXCLUDED",
    "ax_status": "NOT_APPLICABLE",
@@ -529,10 +529,10 @@
     "Targets SDK 35; 36 available (F56)",
     "Four unsupported 2025 GitHub releases still offer APKs (F77, owner decision D-13)",
     "Compromised release keystore and passwords remain in public git history; never sign with it (F81)",
-    "Four untriaged user issues report that the app closes or doesn't work (F79)"
+    "Native renderer patch is local only and has not run on a device (F170)"
    ],
-   "evidence": "docs/RELEASE_CHECKS.md at 75cfb97: shellcheck, cli_test.sh, build-deb + package_test, gradle test (10 per variant), lint 0 errors, debug+release APKs (Stage 32). Stage 44 DoD at 75cfb97 (2026-10-27): unit 10+10 passed, CLI and package suites passed, shellcheck clean; DAT audit triaged. OV-59: set rolls back the image on a failed properties write F57; cli and package tests pass (rebuilt .deb); issue triage F79; DAT gate pass. 2026-12-29: debug and release build, 10 + 10 unit tests, lint 0 errors, cli and package tests, shellcheck clean; debug APK contents equal the OV-65 APK",
-   "last_verified": "2026-12-29"
+   "evidence": "docs/RELEASE_CHECKS.md at 75cfb97: shellcheck, cli_test.sh, build-deb + package_test, gradle test (10 per variant), lint 0 errors, debug+release APKs (Stage 32). Stage 44 DoD at 75cfb97 (2026-10-27): unit 10+10 passed, CLI and package suites passed, shellcheck clean; DAT audit triaged. OV-59: set rolls back the image on a failed properties write F57; cli and package tests pass (rebuilt .deb); issue triage F79; DAT gate pass. 2026-12-29: debug and release build, 10 + 10 unit tests, lint 0 errors, cli and package tests, shellcheck clean; debug APK contents equal the OV-65 APK. 2026-12-30: native renderer support (F170); 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean",
+   "last_verified": "2026-12-30"
   },
   {
    "component": "JADIS Toolbox (`jadis`)",

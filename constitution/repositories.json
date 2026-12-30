@@ -304,7 +304,7 @@
    "repo": "termux-background",
    "component": "Termux Background",
    "kind": "product",
-   "owns": "Termux Monet wallpaper CLI and Android companion",
+   "owns": "Terminal background CLI and Android companion (native Termux patch or Termux Monet)",
    "never_owns": "BLUX integration (excluded)",
    "interface": "`termux-background` CLI, Android app",
    "integration_boundary": "Companion talks to Termux through RUN_COMMAND only",

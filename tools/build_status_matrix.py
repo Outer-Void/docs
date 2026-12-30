@@ -131,7 +131,7 @@ COMPONENTS = [
        "No recurring tasks, password reset or legal review (F46)", "Public repository for privacy-sensitive product source"],
       "pytest: 78 passed at a0816a4 (SQLite; role, access, privacy, task-history and failure-path suites); ruff clean; pip-audit clean (Stage 29)",
       "2026-10-27"),
-    c("Termux Background", "termux-background", "1.1.0", "75cfb97", "Standalone Android companion + Termux CLI for Termux Monet wallpapers",
+    c("Termux Background", "termux-background", "1.2.0", "75cfb97", "Standalone Android companion and Termux CLI for terminal background images; native renderer (separate GPLv3 Termux patch) or Termux Monet",
       "IMPLEMENTED", "EXCLUDED", NA, "MOCK_TESTED", "HARDWARE_PENDING", NA, "IMPLEMENTED", "BLOCKED", "NOT_RELEASED",
       ["No device has passed docs/DEVICE_RC_CHECKLIST.md", "No signing key in CI; CI blocked org-wide (F49)", "Targets SDK 35; 36 available (F56)"],
       "docs/RELEASE_CHECKS.md at 75cfb97: shellcheck, cli_test.sh, build-deb + package_test, gradle test (10 per variant), lint 0 errors, debug+release APKs (Stage 32)",
@@ -532,6 +532,29 @@ for _row in COMPONENTS:
     if _row["repo"] in ("voidforge", "termux-background"):  # rebuilt and tested on the new workstation
         _row["last_verified"] = "2026-12-29"
     _row["known_blockers"] = _row["known_blockers"] + OVH_BLOCKERS.get(_row["repo"], [])
+
+# Owner directive 2026-12-30 (ledger increments 28-30).
+OD = {
+    "roughin": ("aaa27ee", "2026-12-30: alembic command fixed (F167); 114 passed, 3 PostgreSQL tests skipped; Vitest 12"),
+    "vigyl": ("93a5744", "2026-12-30: concurrent reminder, sweep and recurrence tests pass on PostgreSQL 17; 108 passed on SQLite; Vitest 40"),
+    "blux": ("298ca73", "2026-12-30: matrix 672 passed, 19 skipped (F168 test download refreshed)"),
+    "void.os": ("89d84e9", "2026-12-30: Home workspace and system wallpaper (F169); 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run"),
+    "termux-background": ("289f200", "2026-12-30: native renderer support (F170); 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean"),
+}
+OD_DROP = {
+    "void.os": ("No crash-loop guard", "Entitlement, Play Integrity and product-signature"),
+    "termux-background": ("Four untriaged user issues",),
+}
+OD_ADD = {
+    "void.os": ["Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)", "Workspace, wallpaper and favorites migration not seen on a device (F169)"],
+    "termux-background": ["Native renderer patch is local only and has not run on a device (F170)"],
+}
+for _row in COMPONENTS:
+    if _row["repo"] in OD:
+        _row["commit_sha"], _note = OD[_row["repo"]]
+        _row["evidence"] += f". {_note}"
+        _row["last_verified"] = "2026-12-30"
+        _row["known_blockers"] = [b for b in _row["known_blockers"] if not b.startswith(OD_DROP.get(_row["repo"], ("\0",)))] + OD_ADD.get(_row["repo"], [])
 
 def render_md(rows):
     lines = ["# Component status matrix", "",

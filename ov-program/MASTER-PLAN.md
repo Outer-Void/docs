@@ -248,7 +248,7 @@ repeating work verified in Stages 42–44.
 | VOID.SYS | Signature, icon quality and coverage, third-party launchers | Source and generated assets match |
 | Shooter | Signature, licensed assets, playthrough, GL, frame time, battery | Bundled and standalone versions tested independently |
 | VoidForge | Local confirmation, physical device evidence, write unlock per class | Free and members-only |
-| Termux Background | Device test with Monet and Termux, reset and uninstall, signing | File writes don't prove rendering |
+| Termux Background | Device test of the native renderer (and Monet, optional), reset and uninstall, signing | File writes don't prove rendering |
 | bluxai.app | Owner deployment decision, tenancy, remote-run authorization | No second runtime |
 | ER / IVRP / Restore | Independent institutional governance and review | Not treated as software qualification |
 

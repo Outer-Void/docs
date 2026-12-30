@@ -1,16 +1,16 @@
 {
  "format": "outer-void-findings-current v1",
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "sources": {
   "frozen": "reassessment/open-findings.json (2026-10-27, unchanged)",
   "dispositions": "ecosystem/findings-dispositions.json"
  },
  "counts": {
   "frozen_open": 57,
-  "new": 90,
+  "new": 94,
   "by_status": {
-   "PARTIAL": 13,
-   "RESOLVED_VERIFIED": 95,
+   "PARTIAL": 15,
+   "RESOLVED_VERIFIED": 97,
    "EXTERNAL_BLOCKED": 18,
    "DEFERRED": 11,
    "BLOCKED_LOCAL_ENVIRONMENT": 3,
@@ -18,7 +18,7 @@
   },
   "unresolved_by_severity": {
    "Critical": 2,
-   "High": 13,
+   "High": 15,
    "Medium": 20,
    "Low": 15,
    "Info": 2
@@ -3081,6 +3081,85 @@
     "PR #2 merged at the owner's instruction 2026-12-29 (merge commit c8566c0); on main: 61 components, 0 failures; 28 tool tests OK"
    ],
    "next_action": "None"
+  },
+  {
+   "id": "F167",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "roughin",
+   "severity": "High",
+   "source": "revalidation on the rebuilt workstation",
+   "issue": "The alembic console command fails with \"No module named app\": alembic.ini does not put the backend on the import path. docker-compose.prod.yml runs that command before the backend starts, so a production stack would not come up.",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:roughin",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: roughin aaa27ee: prepend_sys_path in alembic.ini; `alembic upgrade head` exits 0 without PYTHONPATH",
+    "2026-12-30: test_f167_the_alembic_command_runs_without_pythonpath fails before and passes after; 114 passed, 3 skipped"
+   ],
+   "next_action": "None"
+  },
+  {
+   "id": "F168",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "blux",
+   "severity": "Low",
+   "source": "BLUX matrix run 2026-12-30",
+   "issue": "The Termux acceptance test downloads one exact python-rpds-py package, and Termux deletes old versions from its mirror, so the test fails with HTTP 404 (second time; 2026.9.1 went the same way).",
+   "status": "RESOLVED_VERIFIED",
+   "owner": "repo:blux",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: blux 298ca73: python-rpds-py 2026.12.2 with the SHA-256 from the Termux index; test_bionic_runtime_acceptance passes on Termux python 3.14. Matrix of 2026-12-30: 671 passed, 19 skipped and this 1 failure before; 672 passed after"
+   ],
+   "next_action": "The pin will go stale again at the next Termux update of python-rpds-py; bump version and SHA-256 from the Termux package index"
+  },
+  {
+   "id": "F169",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "void.os",
+   "severity": "High",
+   "source": "owner directive 2026-12-30",
+   "issue": "AXIOM Home was a fixed favorites grid with placeholder cells, and opaque layers plus an opaque window hid the system wallpaper. On Android 8.1 and later values-v27 also replaced the base theme, dropping its other settings and the game's full-screen flag.",
+   "status": "PARTIAL",
+   "owner": "repo:void-os",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: void.os 89d84e9: workspace with free placement, drag and drop, pages, collision refusal, migration in place; wallpaper window; both theme files complete",
+    "2026-12-30: 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run"
+   ],
+   "next_action": "Run the workspace, wallpaper and migration items of docs/device-testing.md on a phone, and the instrumented tests"
+  },
+  {
+   "id": "F170",
+   "origin": "new",
+   "frozen": null,
+   "found": "2026-12-30",
+   "repo": "termux-background",
+   "severity": "High",
+   "source": "owner directive 2026-12-30",
+   "issue": "The companion only wrote files for Termux Monet. Official Termux cannot draw a background, so nothing appeared there, and the app reported success from file writes.",
+   "status": "PARTIAL",
+   "owner": "repo:termux-background",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "decision": null,
+   "evidence": [
+    "2026-12-30: termux-background 289f200: auto and native backends; RENDERED is reported by the renderer, otherwise unconfirmed",
+    "2026-12-30: Native renderer patch for termux-app v0.118.3, GPLv3, separate local repository termux-app-background 78662c1: patched Termux builds, 6 unit tests pass; against the official arm64 APK only the TerminalBackground classes are added, with the same certificate and permissions; never run on a device"
+   ],
+   "next_action": "Owner: approve a GitHub repository for the GPLv3 patch; then the native section of docs/DEVICE_RC_CHECKLIST.md on a phone"
   }
  ]
 }

@@ -203,7 +203,7 @@ integration boundary. `blux` column: integrated (part of BLUX), standalone (work
 
 ## `termux-background`: Termux Background
 
-- **Owns:** Termux Monet wallpaper CLI and Android companion
+- **Owns:** Terminal background CLI and Android companion (native Termux patch or Termux Monet)
 - **Never owns:** BLUX integration (excluded)
 - **Interface:** `termux-background` CLI, Android app
 - **Integration boundary:** Companion talks to Termux through RUN_COMMAND only
