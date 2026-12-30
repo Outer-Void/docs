@@ -53,6 +53,7 @@ to main), no force-push, no release publication, no live payments, no external p
 | 28 | Roughin, Vigyl and BLUX revalidated (2026-12-30) | F167 (alembic command) and F168 (BLUX test download) RESOLVED_VERIFIED. Real PostgreSQL froze this workstation twice; see Workstation | roughin `aaa27ee`, branch `postgres-locking-tests` `abcc1bb` (not merged: never passed); vigyl `93a5744`; blux `298ca73` | Roughin 114 passed, 3 skipped, Vitest 12, build OK. Vigyl 108 passed, Vitest 40, build OK; 3 lock tests passed on PostgreSQL 17, migrations on PGlite. BLUX 672 passed, 19 skipped after the F168 fix. Not completed: full Roughin and Vigyl suites, Roughin lock tests, and backup/restore on PostgreSQL |
 | 29 | AXIOM Home workspace and wallpaper (owner directive, 2026-12-30) | F169 PARTIAL: implemented and tested here, not on a device. Favorites keep their cells; the Favorites Count setting is gone | void.os `89d84e9` | 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run |
 | 30 | Termux Background native renderer (owner directive, 2026-12-30) | F170 PARTIAL. Official Termux has no extension point, so a three-file GPLv3 patch draws the image; Monet stays optional | termux-background `289f200`; termux-app-background `78662c1` (private repository, created 2026-12-30 at the owner's instruction; branch `native-background`) | 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean; patched Termux builds, 6 unit tests pass; against the official arm64 APK only the TerminalBackground classes are added, with the same certificate and permissions; never run on a device |
+| 31 | First phone result for AXIOM Home (2026-12-30) | F169 stays PARTIAL: basic wallpaper and drag confirmed; the other device checks and the instrumented tests are open | void.os `89d84e9` (no code change) | Owner report: the debug APK installs, Home shows the wallpaper, dragging works. All six test APKs are in `/sdcard/OV-2026-12-30` and match `SHA256SUMS` |
 
 ## Incomplete, to come back to (skipped by the owner 2026-12-29)
 
@@ -83,7 +84,7 @@ What a new session needs to build here; nothing below is stored in a repository.
 - **Check branch rules before pushing.** `termux-background` `main` is protected (changes restricted, signed commits). On 2026-12-30 commit
   `289f200` was pushed straight to it and GitHub let it through as an administrator bypass, against the standing rule. It was not
   undone, since that needs a force-push or a second bypass. Use a branch and pull request there. The other repositories pushed that day have no rules.
-- Set `git config --global user.name` and `user.email`: the rebuilt workstation had none, so commits from 2026-12-29 up to `289f200`
+- The global git identity was set to Justadudeinspace on 2026-12-30. The rebuilt workstation had none, so commits from 2026-12-29 up to `289f200`
   carry the system account name and a localhost address.
 - Test builds from 2026-12-30 are in `/sdcard/OV-2026-12-30`, with `SHA256SUMS`.
 - **Never run real PostgreSQL inside PRoot.** `initdb` and `postgres` stop in `ptrace_stop` and the freeze ends the whole session.

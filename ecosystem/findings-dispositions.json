@@ -2246,9 +2246,10 @@
    "stage": "overhaul-2026-12",
    "evidence": [
     "2026-12-30: void.os 89d84e9: workspace with free placement, drag and drop, pages, collision refusal, migration in place; wallpaper window; both theme files complete",
-    "2026-12-30: 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run"
+    "2026-12-30: 130 JVM tests; lint 0 errors, 658 warnings; debug and release build (release 45.9 MB, unsigned); 547 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run",
+    "2026-12-30: owner report from a phone: the 89d84e9 debug APK installs, Home shows the wallpaper, and dragging works"
    ],
-   "next_action": "Run the workspace, wallpaper and migration items of docs/device-testing.md on a phone, and the instrumented tests"
+   "next_action": "Run the remaining workspace, wallpaper and migration items of docs/device-testing.md on a phone (refused drops, pages, removal, Lock Home Layout, live and light wallpapers, favorites migration, restart), and the instrumented tests"
   },
   {
    "id": "F170",
