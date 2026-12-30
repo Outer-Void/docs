@@ -3157,9 +3157,9 @@
    "decision": null,
    "evidence": [
     "2026-12-30: termux-background 289f200: auto and native backends; RENDERED is reported by the renderer, otherwise unconfirmed",
-    "2026-12-30: Native renderer patch for termux-app v0.118.3, GPLv3, separate local repository termux-app-background 78662c1: patched Termux builds, 6 unit tests pass; against the official arm64 APK only the TerminalBackground classes are added, with the same certificate and permissions; never run on a device"
+    "2026-12-30: Native renderer patch for termux-app v0.118.3, GPLv3, separate private repository Outer-Void/termux-app-background 78662c1: patched Termux builds, 6 unit tests pass; against the official arm64 APK only the TerminalBackground classes are added, with the same certificate and permissions; never run on a device"
    ],
-   "next_action": "Owner: approve a GitHub repository for the GPLv3 patch; then the native section of docs/DEVICE_RC_CHECKLIST.md on a phone"
+   "next_action": "Run the native section of docs/DEVICE_RC_CHECKLIST.md on a phone"
   }
  ]
 }

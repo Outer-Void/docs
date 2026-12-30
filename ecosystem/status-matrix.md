@@ -137,7 +137,7 @@ Generated from `tools/build_status_matrix.py`; do not edit by hand. Statuses are
   - Blocker: Targets SDK 35; 36 available (F56)
   - Blocker: Four unsupported 2025 GitHub releases still offer APKs (F77, owner decision D-13)
   - Blocker: Compromised release keystore and passwords remain in public git history; never sign with it (F81)
-  - Blocker: Native renderer patch is local only and has not run on a device (F170)
+  - Blocker: Native renderer patch (private repository termux-app-background) has not run on a device (F170)
 - **JADIS Toolbox (`jadis`)** (`jadis.toolbox`): Portable workstation tool: environment classification, doctor, safe journaled repair, bootstrap, snapshots (Termux, PRoot Debian, Debian). Evidence: 75 tests at 253c386 (CLI suite plus 8 for the standalone scripts, incl. a mutation-checked git-crypt plaintext guard), ruff/mypy clean; earlier: real PRoot Debian 13 run, real BLUX subprocess call; GOD discovers its 4 read-only capabilities (Stage 33). Stage 44 DoD at 253c386 (2026-10-27): 75 passed; DAT audit triaged. OV-54: master_log private and offline by default (F58), newproject proprietary by default (F59), node template fix F122; 79 passed; ruff, format and mypy clean; clean install into a fresh venv; DAT gate pass. OV-61: own suite passes without the BLUX runtime (fresh clone at e3f25a5).
   - Blocker: Not run in native Termux (fixture-tested only)
   - Blocker: Native Debian 13 evidence pending the CI container job's first run

@@ -264,4 +264,4 @@ taken without the device.
 ## F. Interruption and resumption record
 
 `OVERHAUL-2026-12-LEDGER.md`. To resume: read its last row, then the owner checklist above; all local work is
-committed and pushed, except the GPLv3 Termux patch `termux-app-background`, which has no GitHub repository yet; the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged; PR #2 (F166) is merged.
+committed and pushed, including the GPLv3 Termux patch (private repository `termux-app-background`, created 2026-12-30 at the owner's instruction); the www redirect rule (owner item 4, F165) remains; VoidForge PR #1 is merged; PR #2 (F166) is merged.

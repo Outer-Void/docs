@@ -547,7 +547,7 @@ OD_DROP = {
 }
 OD_ADD = {
     "void.os": ["Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)", "Workspace, wallpaper and favorites migration not seen on a device (F169)"],
-    "termux-background": ["Native renderer patch is local only and has not run on a device (F170)"],
+    "termux-background": ["Native renderer patch (private repository termux-app-background) has not run on a device (F170)"],
 }
 for _row in COMPONENTS:
     if _row["repo"] in OD:

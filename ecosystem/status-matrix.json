@@ -529,7 +529,7 @@
     "Targets SDK 35; 36 available (F56)",
     "Four unsupported 2025 GitHub releases still offer APKs (F77, owner decision D-13)",
     "Compromised release keystore and passwords remain in public git history; never sign with it (F81)",
-    "Native renderer patch is local only and has not run on a device (F170)"
+    "Native renderer patch (private repository termux-app-background) has not run on a device (F170)"
    ],
    "evidence": "docs/RELEASE_CHECKS.md at 75cfb97: shellcheck, cli_test.sh, build-deb + package_test, gradle test (10 per variant), lint 0 errors, debug+release APKs (Stage 32). Stage 44 DoD at 75cfb97 (2026-10-27): unit 10+10 passed, CLI and package suites passed, shellcheck clean; DAT audit triaged. OV-59: set rolls back the image on a failed properties write F57; cli and package tests pass (rebuilt .deb); issue triage F79; DAT gate pass. 2026-12-29: debug and release build, 10 + 10 unit tests, lint 0 errors, cli and package tests, shellcheck clean; debug APK contents equal the OV-65 APK. 2026-12-30: native renderer support (F170); 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean",
    "last_verified": "2026-12-30"
