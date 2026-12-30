@@ -533,13 +533,13 @@ for _row in COMPONENTS:
         _row["last_verified"] = "2026-12-29"
     _row["known_blockers"] = _row["known_blockers"] + OVH_BLOCKERS.get(_row["repo"], [])
 
-# Owner directive 2026-12-30 (ledger increments 28-33).
+# Owner directive 2026-12-30 (ledger increments 28-34).
 OD = {
     "roughin": ("aaa27ee", "2026-12-30: alembic command fixed (F167); 114 passed, 3 PostgreSQL tests skipped; Vitest 12"),
     "vigyl": ("93a5744", "2026-12-30: concurrent reminder, sweep and recurrence tests pass on PostgreSQL 17; 108 passed on SQLite; Vitest 40"),
     "blux": ("298ca73", "2026-12-30: matrix 672 passed, 19 skipped (F168 test download refreshed)"),
-    "void.sys": ("1d1c14f", "2026-12-30: 2,605 icons for 3,362 packages, event horizon artwork, known launch components, icon browser (F171); 18 tool tests; lint 0 errors; debug and release build"),
-    "void.os": ("d825145", "2026-12-30: Home workspace and system wallpaper (F169, 89d84e9); 2,605-icon pack identical to the standalone one (F171), drawn full size (F172); 133 JVM tests; lint 0 errors, 33 warnings; debug and release build (release 59.6 MB, unsigned); 2,605 icons, notices and 16 KB checks pass; 26 instrumented tests built, not run"),
+    "void.sys": ("690b94a", "2026-12-30: 2,649 icons for 3,835 packages in the original design (F171, F173); 25 tool tests; lint 0 errors; debug, release and AAB build"),
+    "void.os": ("12ee03f", "2026-12-30: original design on all surfaces (F173), Home workspace and wallpaper choices (F169), VOID.SYS pack at 690b94a (F171), icon per app; 145 JVM tests; lint 0 errors, 36 warnings; debug, release (51.8 MB, unsigned) and AAB build; release icons, notices and 16 KB checks pass; instrumented tests built, not run"),
     "termux-background": ("289f200", "2026-12-30: native renderer support (F170); 11 unit tests per variant; lint 0 errors, 14 warnings; debug and release build; cli and package tests; shellcheck clean"),
 }
 OD_DROP = {
@@ -548,8 +548,8 @@ OD_DROP = {
     "void.sys": ("2,903 asset variants pending",),
 }
 OD_ADD = {
-    "void.os": ["Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)", "Workspace, wallpaper and favorites migration not fully checked on a device (F169)", "Event horizon artwork and full-size icons not seen on a device (F171, F172)"],
-    "void.sys": ["Event horizon artwork and the pack in other launchers not seen on a device (F171)"],
+    "void.os": ["Play licensing and Play Integrity are TODO stubs; release builds stay locked (F1)", "Workspace, wallpaper and favorites migration not fully checked on a device (F169)", "Restored design and icons not seen on a device (F171, F172, F173)"],
+    "void.sys": ["New artwork and the pack in other launchers not seen on a device (F171, F173)", "Trademark decision on nine icons before a paid release (F174)"],
     "termux-background": ["Native renderer patch (private repository termux-app-background) has not run on a device (F170)"],
 }
 for _row in COMPONENTS:

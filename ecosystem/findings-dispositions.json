@@ -2283,9 +2283,10 @@
     "2026-12-30: void.sys f34781b: 2,605 cockpit-instrument icons for 3,362 packages and 7,378 known launch components; searchable icon browser; 18 tool tests, unit tests, lint 0 errors; debug and release APK contain every icon",
     "2026-12-30: void.os e70d8d7: same bundle; the debug APKs of both apps contain the same 2,606 WebP files and the same icon map, compared by SHA-256; 131 JVM tests, lint 0 errors, release APK keeps every icon",
     "2026-12-30: owner report: both apps install and show the 2.2.0-dev icons on the phone",
-    "2026-12-30: void.sys 1d1c14f (2.3.0-dev) and void.os d825145: event horizon artwork, same icons and mappings; 18 tool tests; not seen on a device"
+    "2026-12-30: void.sys 1d1c14f (2.3.0-dev) and void.os d825145: event horizon artwork, same icons and mappings; 18 tool tests; not seen on a device",
+    "2026-12-30: void.sys 690b94a (2.4.0-dev), void.os 12ee03f: 2,649 icons, 3,835 packages, 8,090 verified activities; 518 apps with a symbol of their own; duplicates 0; not seen on a device"
    ],
-   "next_action": "Owner checks the 2.3.0-dev artwork, and the standalone pack in another launcher"
+   "next_action": "Owner checks the 2.4.0-dev artwork, and the standalone pack in another launcher"
   },
   {
    "id": "F172",
@@ -2302,6 +2303,40 @@
     "2026-12-30: void.os d825145: VOID.SYS and AXIOM artwork is drawn from the 192 px source without a second frame; icon scale and shape settings still apply; System Icons keep the tile; 133 JVM tests"
    ],
    "next_action": "Owner checks icon size, sharpness and scrolling on a phone"
+  },
+  {
+   "id": "F173",
+   "repo": "void.sys",
+   "severity": "High",
+   "found": "2026-12-30",
+   "source": "owner directive 2026-12-30 (original design restoration)",
+   "issue": "The icon artwork (2.2.0-dev, 2.3.0-dev) and the AXIOM interface did not follow the owner's concept sheets: heavy frames, plates with abbreviations, neon light, boxed panels.",
+   "status": "PARTIAL",
+   "owner": "repo:void-sys",
+   "priority": "P1",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "2026-12-30: void.sys 690b94a: whole pack redrawn after the sheets; the 25 reference icons compared side by side with the sheet; catalog reviewed on contact sheets; sizes 24-96 px on four backgrounds. Agent review, not owner approval",
+    "2026-12-30: void.os 12ee03f: palette, type, dock, Home, drawer, System Panel, Settings, Feed, Terminal, dialogs and boot screen follow the sheet; only drawn layout previews exist, no device screenshots",
+    "2026-12-30: owner: \"I love what you have done in the drawings. The App looks much better.\" General approval; no surface-by-surface device check recorded"
+   ],
+   "next_action": "Owner walks through every surface on a phone; see void.os docs/device-testing.md"
+  },
+  {
+   "id": "F174",
+   "repo": "void.sys",
+   "severity": "Medium",
+   "found": "2026-12-30",
+   "source": "artwork provenance review 2026-12-30",
+   "issue": "Nine icons follow the owner's concept sheet and so come close to third-party marks: Chrome, Google Play, Reddit, WhatsApp, X, Spotify, Gmail, YouTube, Telegram.",
+   "status": "OPEN",
+   "owner": "owner:outer-void",
+   "priority": "P2",
+   "stage": "overhaul-2026-12",
+   "evidence": [
+    "2026-12-30: void.sys 690b94a docs/provenance.md lists them and how to exchange one"
+   ],
+   "next_action": "Owner decides on trademark risk before a paid release"
   }
  ]
 }
