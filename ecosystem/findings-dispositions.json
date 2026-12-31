@@ -2358,7 +2358,8 @@
     "2026-12-30: 231 JVM tests; lint 0 errors, 52 warnings; debug and release build; instrumented tests compiled, not run. No icon pack tried",
     "2026-12-30: void.os 06281e4 (branch workspace): search, profiles, backup, weather warnings, wallpapers and clock added; 288 JVM tests; not checked on a device",
     "2026-12-30: owner report from a phone: \"installed all three, icons show\" (AXIOM 29, VOID.SYS 2.5.0-dev, Shooter 2.2.0-dev)",
-    "2026-12-30: branch workspace fast-forwarded to main at 06281e4 on the owner's word"
+    "2026-12-30: branch workspace fast-forwarded to main at 06281e4 on the owner's word",
+    "2026-12-31: owner phone test of AXIOM 29: gestures, folders, widgets, restart, landscape, weather, location, news and media pass; weather warnings untested (none active); drawer not smooth and a reminder late, both changed in version 30 (branch workspace), not retested"
    ],
    "next_action": "Owner checks the Feed widgets, dock, icon packs, shortcuts, landscape, opacity and folder items of void.os docs/device-testing.md on a phone"
   },

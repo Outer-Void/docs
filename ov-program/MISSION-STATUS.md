@@ -78,6 +78,12 @@ BLOCKED BY EXTERNAL DEPENDENCY · REQUIRES OWNER ACTION · NOT IMPLEMENTED
 | CI | REQUIRES OWNER ACTION: GitHub reports the account locked over billing |
 | Signing, Play Console, purchase tests, legal review | REQUIRES OWNER ACTION |
 
+## Phone test by the owner, 2026-12-31
+
+AXIOM 29: page, folder, widget and dock handling, restart, landscape, weather, one-time location, news, reminders and media work. Weather warnings
+untested, none was active. The drawer was not smooth and a reminder came late: changed in version 30 on `workspace`, to be retested. Search,
+file search, profiles, backup, wallpapers, clock, VOID.SYS in another launcher and the Shooter are still to be tested.
+
 ## What the owner has to do
 
 1. The three test builds are installed and their icons show (owner, 2026-12-30). Still open: go through "Version 29" in AXIOM's `docs/device-testing.md`. Play the Shooter once.
