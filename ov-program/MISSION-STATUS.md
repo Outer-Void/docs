@@ -84,6 +84,9 @@ AXIOM 29: page, folder, widget and dock handling, restart, landscape, weather, o
 untested, none was active. The drawer was not smooth and a reminder came late: changed in version 30 on `workspace`, to be retested. Search,
 file search, profiles, backup, wallpapers, clock, VOID.SYS in another launcher and the Shooter are still to be tested.
 
+2027-01-01: the owner likes the drawer's transition. Swiping to AXIOM Feed halted: version 31 on `workspace` (`4aaba60`) builds the Feed before the
+swipe and rebuilds Home only after it. 291 JVM tests, 0 failed; lint 0 errors. Its smoothness on the phone is still to be confirmed.
+
 ## What the owner has to do
 
 1. The three test builds are installed and their icons show (owner, 2026-12-30). Still open: go through "Version 29" in AXIOM's `docs/device-testing.md`. Play the Shooter once.
